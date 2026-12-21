@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Trainer | Mind Ignite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1B2340;--muted:#5A6385;--brand:#4B5EAA;--dark:#2A3470;--lav:#EEF0FB;--line:#D9DEF3}
+*{box-sizing:border-box}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body{margin:0;min-height:100vh;padding:24px;font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,#E9ECFA,#D3D9F4)}
+.app{display:grid;grid-template-columns:76px minmax(0,1fr);max-width:1180px;margin:0 auto;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 24px 70px rgba(27,35,64,.2)}
+.side{display:flex;flex-direction:column;align-items:center;background:#1B2340}
+.logo{display:grid;place-items:center;width:100%;height:84px;background:var(--brand);color:#fff}
+.side nav{display:flex;flex-direction:column;gap:16px;padding:24px 0}
+.nav-dot{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#2E3868;color:#DDE2F7}
+.nav-dot:hover{background:#3C4890}
+.nav-dot[aria-current=page]{background:#fff;color:#1B2340}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:20px 32px;border-bottom:1px solid var(--line)}
+.eyebrow{margin:0;font-size:.8rem;color:var(--muted)}
+h1{margin:0;font-size:1.6rem;font-weight:600}
+.tools{display:flex;align-items:center;gap:12px}
+select{min-height:40px;max-width:260px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font:500 .9rem Poppins,system-ui,sans-serif;color:var(--ink)}
+.round{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:#fff;font-weight:600;color:var(--ink);cursor:pointer}
+.avatar-sm{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#DDE2F7;color:var(--dark);font-size:.8rem;font-weight:600}
+.banner{margin:0;padding:10px 32px;background:#FFF4E5;color:#7A3A06;font-size:.85rem}
+.banner:empty{display:none}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 380px}
+.left{display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 32px;background:var(--lav)}
+.halo{position:relative;display:grid;place-items:center;width:230px;height:230px}
+.ring{position:absolute;border-radius:50%}
+.r3{inset:0;background:rgba(75,94,170,.08)}.r2{inset:22px;background:rgba(75,94,170,.12)}
+.face{position:relative;display:grid;place-items:center;width:150px;height:150px;border:4px solid #fff;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--dark));color:#fff;font-size:2.5rem;font-weight:600}
+.recording .r3{animation:halo 1.8s ease-in-out infinite}
+@keyframes halo{50%{transform:scale(1.06);background:rgba(75,94,170,.18)}}
+.name{margin:0;padding:4px 14px;border-radius:999px;background:#fff;font-size:.8rem;color:var(--muted)}
+#ans{width:100%;min-height:120px;resize:vertical;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;font:400 .95rem/1.6 Poppins,system-ui,sans-serif;color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;width:100%;margin-top:auto;padding:12px 14px;border-radius:14px;background:#fff}
+button{font-family:inherit}
+.ghost,.primary{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;font-size:.88rem;font-weight:600;cursor:pointer}
+.ghost{border:1px solid var(--line);background:#fff;color:var(--ink)}
+.primary{border:0;background:var(--brand);color:#fff}
+.primary:hover{background:var(--dark)}
+.timer{display:flex;align-items:center;gap:8px;font-size:.9rem;font-variant-numeric:tabular-nums}
+.rec{width:9px;height:9px;border-radius:50%;background:#B8BFDD}
+.recording .rec{background:#D93025}
+.fine{margin:0;font-size:.75rem;text-align:center;color:var(--muted)}
+.right{display:flex;flex-direction:column;gap:16px;padding:24px;border-left:1px solid var(--line)}
+.score-box{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-radius:12px;background:var(--lav);font-size:.9rem}
+.score-box b{display:flex;align-items:center;gap:6px;font-size:1.3rem;color:var(--dark)}
+.score-box small{display:block;color:var(--muted);font-size:.75rem}
+.q-card{padding:18px;border:2px solid var(--brand);border-radius:14px}
+.q{margin:0 0 12px;font-size:.95rem;line-height:1.5}
+.chip{display:inline-block;padding:3px 12px;border:1px solid var(--line);border-radius:8px;font-size:.85rem;font-weight:600}
+.sk{height:8px;margin-top:10px;border-radius:6px;background:#E3E7F6}.sk.s{width:60%}
+[aria-busy=true] .sk{animation:shimmer 1.2s ease-in-out infinite}
+@keyframes shimmer{50%{opacity:.4}}
+.hint{margin:12px 0 0;font-size:.8rem;color:var(--muted)}
+.fb h4{margin:14px 0 4px;font-size:.8rem;font-weight:600;color:var(--dark)}
+.fb ul{margin:0;padding-left:18px;font-size:.85rem;line-height:1.55}
+.ai-head{display:flex;align-items:center;gap:6px;font-size:.9rem;font-weight:600;color:var(--brand)}
+.ai-box{min-height:84px;padding:14px;border-radius:10px;background:var(--lav);font-size:.88rem;line-height:1.6}
+.tag{margin:8px 0 0;font-size:.72rem;color:var(--muted)}
+.nav-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid #F28B30;outline-offset:2px}
+dialog{width:min(92vw,460px);padding:24px;border:0;border-radius:18px}
+dialog::backdrop{background:rgba(27,35,64,.55)}
+dialog h2{margin:0 0 10px;font-size:1.2rem}dialog p,dialog li{font-size:.9rem;line-height:1.6;color:var(--muted)}
+@media(max-width:900px){body{padding:0}.app{grid-template-columns:1fr;border-radius:0}.side{flex-direction:row;justify-content:space-between;padding-right:12px}.logo{width:64px;height:60px}.side nav{flex-direction:row;gap:10px;padding:0}.main{grid-template-columns:1fr}.right{border-left:0;border-top:1px solid var(--line)}.top,.banner{padding-left:20px;padding-right:20px}.left{padding:24px 20px}.halo{width:190px;height:190px}.face{width:124px;height:124px;font-size:2rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" aria-label="Navigation">
+    <a class="logo" href="index.html" aria-label="Mind Ignite home"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg></a>
+    <nav>
+      <a class="nav-dot" href="index.html" aria-label="Home" title="Home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg></a>
+      <a class="nav-dot" href="trainer.html" aria-current="page" aria-label="AI Trainer" title="AI Trainer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></a>
+      <a class="nav-dot" href="index.html#modules" aria-label="Modules" title="Modules"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></a>
+      <a class="nav-dot" href="index.html#notes" aria-label="Digital notes" title="Digital notes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg></a>
+    </nav>
+  </aside>
+  <div>
+    <header class="top">
+      <div><p class="eyebrow">Practice</p><h1>AI Trainer</h1></div>
+      <div class="tools">
+        <label class="sr-only" for="mod">Module</label><select id="mod"></select>
+        <button id="help" class="round" type="button" aria-label="Help">?</button>
+        <span id="who" class="avatar-sm" aria-hidden="true">MI</span>
+      </div>
+    </header>
+    <p id="banner" class="banner" role="status"></p>
+    <main class="main">
+      <section class="left" id="left" aria-label="Your answer">
+        <div class="halo"><div class="ring r3"></div><div class="ring r2"></div><div class="face" id="face" aria-hidden="true">MI</div></div>
+        <p class="name" id="name">Demo learner</p>
+        <label class="sr-only" for="ans">Your answer</label>
+        <textarea id="ans" placeholder="Press Start recording and speak, or type your answer here."></textarea>
+        <div class="bar">
+          <button id="restart" class="ghost" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.7 3M3 4v5h5"/></svg>Restart</button>
+          <span class="timer"><i class="rec"></i><span id="clock">00:00</span> / 2:00</span>
+          <button id="rec" class="primary" type="button">Start recording</button>
+        </div>
+        <p class="fine">Your answer is sent to an AI service for feedback. Do not include personal details.</p>
+      </section>
+      <section class="right" aria-label="Score and feedback">
+        <div class="score-box"><div>Overall score<small id="answered"></small></div><b><svg width="18" height="18" viewBox="0 0 24 24" fill="#4B5EAA" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg><span id="overall">–/5</span></b></div>
+        <div class="q-card">
+          <p class="q" id="q-text"></p>
+          <span class="chip" id="q-score">–/5</span>
+          <div id="fb" class="fb" aria-live="polite" aria-busy="false"><div class="sk"></div><div class="sk s"></div><p class="hint">Your feedback appears here after you stop recording.</p></div>
+        </div>
+        <div class="ai-head"><svg width="16" height="16" viewBox="0 0 24 24" fill="#4B5EAA" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>Answer by AI</div>
+        <div class="ai-box" id="ai"></div>
+        <div class="nav-row"><button id="back" class="ghost" type="button">&lsaquo; Back</button><span id="count" class="eyebrow"></span><button id="next" class="primary" type="button">Next &rsaquo;</button></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<dialog id="help-dlg"><h2>How it works</h2>
+  <ul><li>Read the question. Press <b>Start recording</b> and answer aloud, or type your answer.</li><li>Press <b>Stop</b> (or wait 2 minutes) to get your score out of 5.</li><li>Speaking needs a browser with speech recognition, such as Chrome or Edge. Typing works everywhere.</li><li>Scores are saved to your account when you are signed in.</li></ul>
+  <p>Your answer text is sent to an AI service to create feedback. Do not include names, contact details or other private information.</p>
+  <button class="primary" type="button" data-close>Got it</button></dialog>
+<dialog id="done-dlg"><h2>Session complete</h2><p id="done-text"></p><ul id="done-list"></ul>
+  <a class="primary" href="index.html" style="text-decoration:none">Back to home</a> <button class="ghost" type="button" data-close>Keep practising</button></dialog>
+
+<script src="js/config.js"></script>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const C = window.MI || {};
+const TOKEN = sessionStorage.getItem('mi_token');
+const LIMIT = 120; // seconds allowed per answer
+
+// CHANGE: demo questions, used only when you are not signed in or the Sheet is unreachable.
+// Your real questions live in the TrainerQuestions tab of your Google Sheet (keywords and rubric stay private there).
+const DEMO = [
+  { module: 'STEM Foundations', id: 'stem1', question: 'Explain how you would turn a real-life problem into a question you can test.', keywords: 'problem,question,test,measure,data,model', rubric: 'a clear problem, a testable question, and how to measure the result.' },
+  { module: 'STEM Foundations', id: 'stem2', question: 'Describe how you would build and test a first prototype of an idea.', keywords: 'prototype,test,feedback,improve,materials,repeat', rubric: 'a simple first version, a way to test it, and improving it from feedback.' },
+  { module: 'STEM Foundations', id: 'stem3', question: 'How would you explain your result to someone who is not a scientist?', keywords: 'simple,example,chart,result,because,audience', rubric: 'plain words, one example or chart, and why the result matters.' },
+  { module: 'Python and Data Analytics', id: 'data1', question: 'What steps do you take to clean a messy data set before analysing it?', keywords: 'missing,duplicate,format,outlier,clean,check', rubric: 'handling missing values, duplicates, wrong formats and outliers, then checking the result.' },
+  { module: 'Python and Data Analytics', id: 'data2', question: 'How do you choose the right chart for a question?', keywords: 'compare,trend,category,time,distribution,bar,line', rubric: 'matching the chart to the question: trends over time, comparisons, or distributions.' },
+  { module: 'Python and Data Analytics', id: 'data3', question: 'Explain how you would defend a conclusion drawn from data.', keywords: 'evidence,sample,bias,limit,repeat,source', rubric: 'evidence, sample size, possible bias, limits, and repeating the analysis.' },
+  { module: 'Prompting and Agentic AI', id: 'ai1', question: 'What makes a prompt clear and effective?', keywords: 'goal,context,format,example,constraints,audience', rubric: 'a clear goal, context, the output format, an example, and any limits.' },
+  { module: 'Prompting and Agentic AI', id: 'ai2', question: 'Describe a small AI agent for a classroom task and how you would check it.', keywords: 'task,tool,plan,check,human,review,limit', rubric: 'a defined task, the tools it uses, a plan, and human review of the output.' },
+  { module: 'Prompting and Agentic AI', id: 'ai3', question: 'What are the risks of using AI for schoolwork and how can you reduce them?', keywords: 'accuracy,bias,privacy,cite,verify,honest', rubric: 'accuracy, bias, privacy and honesty, reduced by verifying and citing sources.' }
+];
+
+const S = { all: [], qs: [], i: 0, mode: 'demo', results: {}, answers: {}, rec: false, t: 0, timer: null, base: '', sr: null };
+const fmt = n => (Math.round(n * 10) / 10).toString();
+const status = t => { $('#banner').textContent = t; };
+const clock = () => { $('#clock').textContent = String(Math.floor(S.t / 60)).padStart(2, '0') + ':' + String(S.t % 60).padStart(2, '0'); };
+const openDlg = d => (typeof d.showModal === 'function' ? d.showModal() : d.setAttribute('open', ''));
+
+async function api(action, data = {}) {
+  const r = await fetch(C.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, idToken: TOKEN, ...data }) });
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error);
+  return j;
+}
+
+/* Demo scoring: a simple keyword check (the real scoring runs on your Apps Script server) */
+function basic(q, text) {
+  const t = text.toLowerCase(), kw = q.keywords.split(',').map(s => s.trim()), hit = kw.filter(k => t.includes(k)), miss = kw.filter(k => !t.includes(k));
+  const words = t.split(/\s+/).filter(Boolean).length, score = Math.round(Math.min(5, 1 + 4 * (0.7 * hit.length / kw.length + 0.3 * Math.min(1, words / 30))));
+  return { score, strengths: hit.length ? ['You covered: ' + hit.slice(0, 4).join(', ') + '.'] : [], improve: miss.length ? ['Try to mention: ' + miss.slice(0, 2).join(', ') + '.'] : [], modelAnswer: 'A strong answer includes ' + q.rubric, method: 'demo' };
+}
+
+/* ---------- Screen ---------- */
+function list(parent, title, items) {
+  if (!items || !items.length) return;
+  const h = document.createElement('h4'), ul = document.createElement('ul');
+  h.textContent = title; items.forEach(x => { const li = document.createElement('li'); li.textContent = x; ul.appendChild(li); });
+  parent.append(h, ul);
+}
+function showResult(r, busy) {
+  const fb = $('#fb'); fb.replaceChildren(); fb.setAttribute('aria-busy', String(!!busy));
+  if (busy) { fb.innerHTML = '<div class="sk"></div><div class="sk s"></div><p class="hint">Scoring your answer...</p>'; $('#q-score').textContent = '…'; $('#ai').textContent = ''; return; }
+  if (!r) { fb.innerHTML = '<div class="sk"></div><div class="sk s"></div><p class="hint">Your feedback appears here after you stop recording.</p>'; $('#q-score').textContent = '–/5'; $('#ai').textContent = ''; return; }
+  $('#q-score').textContent = r.score + '/5';
+  list(fb, 'What worked', r.strengths); list(fb, 'To improve', r.improve);
+  $('#ai').textContent = r.modelAnswer;
+  const tag = document.createElement('p'); tag.className = 'tag';
+  tag.textContent = r.method === 'ai' ? 'Scored by AI.' : r.method === 'basic' ? 'Basic keyword check. The site owner can add an AI key for fuller feedback.' : 'Demo scoring (keyword check).';
+  $('#ai').appendChild(tag);
+}
+function overall() {
+  const s = Object.values(S.results).filter(r => r && r.score != null);
+  $('#overall').textContent = s.length ? fmt(s.reduce((a, r) => a + r.score, 0) / s.length) + '/5' : '–/5';
+  $('#answered').textContent = s.length ? `${s.length} answered` : '';
+}
+function render() {
+  const q = S.qs[S.i];
+  $('#q-text').textContent = `${S.i + 1}. ${q.question}`;
+  $('#ans').value = S.answers[q.id] || '';
+  $('#count').textContent = `${S.i + 1} of ${S.qs.length}`;
+  $('#back').disabled = S.i === 0;
+  $('#next').innerHTML = S.i === S.qs.length - 1 ? 'Finish' : 'Next &rsaquo;';
+  S.t = 0; clock(); showResult(S.results[q.id]); overall();
+}
+function ui() {
+  $('#left').classList.toggle('recording', S.rec);
+  $('#rec').textContent = S.rec ? 'Stop & score' : 'Start recording';
+}
+
+/* ---------- Recording (speech if the browser supports it, typing always works) ---------- */
+function startSR() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return;
+  const r = new SR(); r.continuous = true; r.interimResults = true; r.lang = navigator.language || 'en-US';
+  S.base = $('#ans').value;
+  r.onresult = e => { let t = ''; for (let k = 0; k < e.results.length; k++) t += e.results[k][0].transcript; $('#ans').value = (S.base ? S.base + ' ' : '') + t; };
+  r.onend = () => { if (S.rec) { S.base = $('#ans').value; try { r.start(); } catch (e) { /* already running */ } } };
+  r.onerror = e => { if (e.error === 'not-allowed') status('Microphone is blocked. You can type your answer instead.'); };
+  try { r.start(); S.sr = r; } catch (e) { S.sr = null; }
+}
+function stopSR() { if (S.sr) { const r = S.sr; S.sr = null; r.onend = null; try { r.stop(); } catch (e) { /* ignore */ } } }
+function halt() { S.rec = false; clearInterval(S.timer); stopSR(); ui(); }
+function begin() { status(''); S.rec = true; startSR(); S.timer = setInterval(() => { S.t++; clock(); if (S.t >= LIMIT) finish(); }, 1000); ui(); }
+async function finish() { halt(); await score(); }
+
+async function score() {
+  const q = S.qs[S.i], answer = $('#ans').value.trim();
+  S.answers[q.id] = answer;
+  if (answer.split(/\s+/).filter(Boolean).length < 5) { status('Please give a longer answer: at least a few sentences.'); return; }
+  status(''); showResult(null, true);
+  try { S.results[q.id] = S.mode === 'live' ? await api('scoreAnswer', { questionId: q.id, answer }) : basic(q, answer); }
+  catch (e) { status(e.message); }
+  if (S.qs[S.i].id === q.id) showResult(S.results[q.id]);
+  overall();
+}
+
+/* ---------- Wiring ---------- */
+function go(n) { if (S.rec) halt(); S.answers[S.qs[S.i].id] = $('#ans').value; S.i = n; render(); }
+function setModule(m) { S.qs = S.all.filter(q => q.module === m); S.i = 0; render(); }
+$('#rec').addEventListener('click', () => (S.rec ? finish() : begin()));
+$('#restart').addEventListener('click', () => { halt(); const id = S.qs[S.i].id; delete S.answers[id]; delete S.results[id]; $('#ans').value = ''; status(''); render(); });
+$('#back').addEventListener('click', () => S.i > 0 && go(S.i - 1));
+$('#next').addEventListener('click', () => {
+  if (S.i < S.qs.length - 1) return go(S.i + 1);
+  if (S.rec) halt();
+  const done = S.qs.map(q => S.results[q.id]).filter(Boolean), ul = $('#done-list'); ul.replaceChildren();
+  $('#done-text').textContent = done.length ? `Overall score ${fmt(done.reduce((a, r) => a + r.score, 0) / done.length)}/5 from ${done.length} of ${S.qs.length} answers.` : 'You have not scored any answers yet.';
+  S.qs.forEach((q, n) => { const li = document.createElement('li'); li.textContent = `${n + 1}. ${S.results[q.id] ? S.results[q.id].score + '/5' : 'not answered'}`; ul.appendChild(li); });
+  openDlg($('#done-dlg'));
+});
+$('#mod').addEventListener('change', e => { if (S.rec) halt(); setModule(e.target.value); });
+$('#ans').addEventListener('input', () => { S.answers[S.qs[S.i].id] = $('#ans').value; });
+$('#help').addEventListener('click', () => openDlg($('#help-dlg')));
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+
+async function init() {
+  let qs = DEMO, mode = 'demo';
+  if (!C.API_URL) status('Demo mode: connect your Apps Script in js/config.js to save scores.');
+  else if (!TOKEN) status('Demo mode: sign in on the home page to save your scores.');
+  else {
+    try {
+      const u = await api('login'); $('#name').textContent = u.user.name;
+      const ini = u.user.name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase(); $('#who').textContent = ini; $('#face').textContent = ini;
+      const j = await api('getQuestions');
+      if (j.questions.length) { qs = j.questions; mode = 'live'; } else status('No practice questions yet. Add rows to the TrainerQuestions sheet. Demo questions are shown.');
+    } catch (e) { status('Your sign-in expired or could not be checked. Sign in again on the home page to save scores. Demo mode is on.'); }
+  }
+  S.all = qs; S.mode = mode;
+  const mods = [...new Set(qs.map(q => q.module))];
+  $('#mod').replaceChildren(...mods.map(m => new Option(m, m)));
+  setModule(mods[0]); ui();
+}
+init();
+</script>
+</body>
+</html>
