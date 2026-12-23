@@ -1,257 +1,415 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- CHANGE: page title and description (browser tab and Google search) -->
-<title>Mind Ignite Academy | STEM to AI Training</title>
-<meta name="description" content="Structured academic training in STEM, data and AI for students and teachers.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<!-- CHANGE: brand colors. brand = main indigo, accent = orange buttons, navy = dark band, peach = footer -->
-<script>
-tailwind.config = { theme: { extend: { colors: {
-  brand:'#4B5EAA', brand2:'#3E4F96', navy:'#1F3B8C', ink:'#1B2340', muted:'#4A5373',
-  accent:'#F28B30', peach:'#FBD9B5', soft:'#C9D1EE', pale:'#D6DDF5' } } } };
-</script>
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- CHANGE: page title and description (browser tab and Google search) -->
+  <title>Mind Ignite Academy | STEM to AI Training</title>
+  <meta name="description" content="Structured academic training in STEM, data and AI for students and teachers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <!-- CHANGE: brand colors. brand = main indigo, accent = orange buttons, navy = dark band, peach = footer -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: '#4B5EAA', brand2: '#3E4F96', navy: '#1F3B8C', ink: '#1B2340', muted: '#4A5373',
+            accent: '#F28B30', peach: '#FBD9B5', soft: '#C9D1EE', pale: '#D6DDF5'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body class="bg-[#FAFAFC] text-ink">
-<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:bg-white focus:p-3">Skip to content</a>
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:bg-white focus:p-3">Skip to content</a>
 
-<!-- HERO -->
-<!-- CHANGE: brand name "Mind Ignite" and logo letters "MI" (nav and footer), headline, paragraph, buttons, and the 3 stats (3 / 4 / 1) -->
-<header class="hero-wrap bg-brand text-white">
-  <div class="mx-auto max-w-6xl px-6">
-    <nav class="flex h-20 items-center justify-between" aria-label="Main">
-      <a href="#" class="flex items-center gap-2.5 text-xl font-bold">
-        <span class="grid h-9 w-9 place-items-center rounded-full bg-white text-sm text-brand">MI</span>Mind Ignite
-      </a>
-      <div class="hidden gap-10 text-sm md:flex">
-        <a href="#modules">Modules</a><a href="#pathway">Pathway</a><a href="#trainers">Trainers</a><a href="trainer.html">AI Trainer</a><a href="#contact">Contact</a>
-      </div>
-      <button id="login-btn" data-enroll="General" class="hidden rounded-full bg-accent px-7 py-3 text-sm font-semibold text-ink hover:brightness-95 md:block">Login / Register</button>
-      <button id="menu-btn" class="md:hidden p-2" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </nav>
-    <div id="mobile-menu" class="hidden flex-col gap-3 pb-4 md:hidden">
-      <a class="block py-2" href="#modules">Modules</a><a class="block py-2" href="#pathway">Pathway</a><a class="block py-2" href="#trainers">Trainers</a><a class="block py-2" href="trainer.html">AI Trainer</a><a class="block py-2" href="#contact">Contact</a>
-    </div>
-
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <h1 class="hero-title">Start your journey from STEM to AI</h1>
-        <p class="hero-text">A structured academic training program in mathematics, coding, data analysis and artificial intelligence. Students build real projects. Teachers get a clear curriculum to follow.</p>
-        <div class="hero-actions">
-          <button data-enroll="General" class="btn-hero btn-hero-accent">Get Started</button>
-          <a href="#modules" class="btn-hero btn-hero-outline">Watch Demo</a>
+  <!-- HERO -->
+  <!-- CHANGE: brand name "Mind Ignite" and logo letters "MI" (nav and footer), headline, paragraph, buttons, and the 3 stats (3 / 4 / 1) -->
+  <header class="hero-wrap bg-brand text-white">
+    <div class="mx-auto max-w-6xl px-6">
+      <nav class="flex h-20 items-center justify-between" aria-label="Main">
+        <a href="#" class="flex items-center gap-2.5 text-xl font-bold">
+          <span class="grid h-9 w-9 place-items-center rounded-full bg-white text-sm text-brand">MI</span>Mind Ignite
+        </a>
+        <div class="hidden gap-10 text-sm md:flex">
+          <a href="#modules">Modules</a><a href="#pathway">Pathway</a><a href="#trainers">Trainers</a><a
+            href="./ai-trainer-page/index.html">AI Trainer</a><a href="#contact">Contact</a>
         </div>
-        <div class="hero-stats" role="list" aria-label="Program at a glance">
-          <div role="listitem"><b>3</b><small>Stages</small></div>
-          <div role="listitem"><b>4</b><small>Learning tools</small></div>
-          <div role="listitem"><b>1</b><small>Final project</small></div>
+        <button id="login-btn" data-enroll="General"
+          class="hidden rounded-full bg-accent px-7 py-3 text-sm font-semibold text-ink hover:brightness-95 md:block">Login
+          / Register</button>
+        <button id="menu-btn" class="md:hidden p-2" aria-label="Open menu" aria-expanded="false"
+          aria-controls="mobile-menu">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </nav>
+      <div id="mobile-menu" class="hidden flex-col gap-3 pb-4 md:hidden">
+        <a class="block py-2" href="#modules">Modules</a><a class="block py-2" href="#pathway">Pathway</a><a
+          class="block py-2" href="#trainers">Trainers</a><a class="block py-2" href="trainer.html">AI Trainer</a><a
+          class="block py-2" href="#contact">Contact</a>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">Start your journey from STEM to AI</h1>
+          <p class="hero-text">A structured academic training program in mathematics, coding, data analysis and
+            artificial intelligence. Students build real projects. Teachers get a clear curriculum to follow.</p>
+          <div class="hero-actions">
+            <button data-enroll="General" class="btn-hero btn-hero-accent">Get Started</button>
+            <a href="#modules" class="btn-hero btn-hero-outline">Watch Demo</a>
+          </div>
+          <div class="hero-stats" role="list" aria-label="Program at a glance">
+            <div role="listitem"><b>3</b><small>Stages</small></div>
+            <div role="listitem"><b>4</b><small>Learning tools</small></div>
+            <div role="listitem"><b>1</b><small>Final project</small></div>
+          </div>
+        </div>
+        <!-- Replace the slot with: <img src="images/hero.jpg" alt="Describe the photo" class="hero-photo-img"> -->
+        <div class="hero-photo">
+          <span class="watermark" aria-hidden="true">STEM to AI</span>
+          <div class="photo-slot hero-slot"> <img src="images/youngKalam.jpg" alt="Describe the photo"
+              class="hero-photo-img">
+            Trainer or student photo</div>
         </div>
       </div>
-      <!-- Replace the slot with: <img src="images/hero.jpg" alt="Describe the photo" class="hero-photo-img"> -->
-      <div class="hero-photo">
-        <span class="watermark" aria-hidden="true">STEM to AI</span>
-        <div class="photo-slot hero-slot">Trainer or student photo</div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ACCOUNT (shown after Google sign-in) -->
+    <section id="account" class="mx-auto hidden max-w-6xl px-6 pt-16">
+      <div class="rounded-2xl bg-white p-8 shadow-[0_4px_24px_rgba(27,35,64,.12)]">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold text-[#B8500A]">Your account</p>
+            <h2 id="acc-name" class="text-2xl font-semibold"></h2>
+            <p id="acc-meta" class="text-sm text-muted"></p>
+          </div>
+          <div class="flex flex-wrap gap-3"><a href="trainer.html"
+              class="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-ink">Open AI Trainer</a><button
+              id="logout-btn" class="rounded-full border border-slate-300 px-5 py-2 text-sm font-medium">Sign
+              out</button></div>
+        </div>
+        <div class="mt-6 grid gap-6 md:grid-cols-2">
+          <div>
+            <h3 class="mb-2 font-semibold">My modules</h3>
+            <ul id="acc-enr" class="space-y-1.5 text-sm"></ul>
+          </div>
+          <div>
+            <h3 class="mb-2 font-semibold">My results</h3>
+            <ul id="acc-res" class="space-y-1.5 text-sm"></ul>
+          </div>
+        </div>
+        <div id="admin" class="mt-8 hidden border-t pt-6">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+            <h3 class="font-semibold">Admin</h3><button id="admin-open" data-db-open type="button"
+              class="rounded-full bg-navy px-5 py-2 text-sm font-semibold text-white">My database (Google
+              Sheet)</button>
+          </div>
+          <h4 class="mb-2 text-sm font-medium">Pending registrations</h4>
+          <ul id="adm-list" class="space-y-2 text-sm"></ul>
+        </div>
+        <p id="acc-msg" role="status" class="mt-4 min-h-[1.5rem] text-sm text-navy"></p>
       </div>
+    </section>
+
+    <!-- DIGITAL NOTES (signed-in learners see to-dos, links and images; admin edits) -->
+    <section id="notes" class="mx-auto hidden max-w-6xl px-6 pt-10">
+      <div class="rounded-2xl bg-white p-8 shadow-[0_4px_24px_rgba(27,35,64,.12)]">
+        <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <p class="text-xs font-semibold text-[#B8500A]">Digital notes</p>
+            <h2 class="text-2xl font-semibold">Session instructions</h2>
+            <p class="text-sm text-muted">Your to-do list, links and images for each session.</p>
+          </div>
+          <button id="note-new" type="button"
+            class="hidden rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-ink">New note</button>
+        </div>
+        <div id="notes-list" class="grid gap-5 md:grid-cols-2"></div>
+        <p id="notes-msg" role="status" class="mt-4 min-h-[1.5rem] text-sm text-navy"></p>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <!-- CHANGE: the 4 feature titles and sentences -->
+    <section id="pathway" class="mx-auto max-w-6xl px-6 py-16 text-center">
+      <p class="mb-2 text-xs font-semibold text-[#B8500A]">Features</p>
+      <h2 class="sec-title">Our program features</h2>
+      <p class="sec-lead leading-relaxed text-muted">Everything a school needs to run a serious STEM and AI training
+        session.</p>
+      <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <div
+            class="mx-auto mb-4 grid h-[72px] w-[72px] place-items-center rounded-full bg-[#FCE4E4] ring-8 ring-brand/5">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4B5EAA" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6" />
+            </svg>
+          </div>
+          <h3 class="font-semibold">Progress Plan</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">Clear learning goals and checkpoints for every stage.</p>
+        </div>
+        <div>
+          <div
+            class="mx-auto mb-4 grid h-[72px] w-[72px] place-items-center rounded-full bg-[#DDF3E4] ring-8 ring-brand/5">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4B5EAA" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 3v6L4 19a2 2 0 002 2h12a2 2 0 002-2L15 9V3M8 3h8" />
+            </svg>
+          </div>
+          <h3 class="font-semibold">Hands-on Labs</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">Coding, robotics and data practice, not only lectures.</p>
+        </div>
+        <div>
+          <div
+            class="mx-auto mb-4 grid h-[72px] w-[72px] place-items-center rounded-full bg-[#DCE4FA] ring-8 ring-brand/5">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4B5EAA" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
+            </svg>
+          </div>
+          <h3 class="font-semibold">Project Mentoring</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">Trainer feedback from first idea to final presentation.</p>
+        </div>
+        <div>
+          <div
+            class="mx-auto mb-4 grid h-[72px] w-[72px] place-items-center rounded-full bg-[#F1E0F7] ring-8 ring-brand/5">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4B5EAA" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="8" cy="9" r="3" />
+              <circle cx="16" cy="9" r="3" />
+              <path d="M2 20c0-3 3-5 6-5M22 20c0-3-3-5-6-5" />
+            </svg>
+          </div>
+          <h3 class="font-semibold">Teacher Community</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">Share lesson plans and results with other educators.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEACHERS -->
+    <!-- CHANGE: teacher section heading, text and button -->
+    <section class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-2">
+      <div class="ring mx-auto h-[340px] w-[340px]">
+        <div class="photo-slot"><img src="images/Rizwan.png" alt="Describe the photo"></div>
+      </div>
+      <div>
+        <p class="mb-2 text-xs font-semibold text-[#B8500A]">For teachers</p>
+        <h2 class="sec-title">Bring this training to your school and teach with confidence</h2>
+        <p class="mb-7 mt-4 leading-relaxed text-muted">Teachers receive session plans, lab guides and assessment
+          checklists for each stage, so every class follows the same academic standard.</p>
+        <button data-enroll="Teacher session"
+          class="rounded-full bg-accent px-7 py-3 font-semibold text-ink hover:brightness-95">Request a session</button>
+      </div>
+    </section>
+
+    <!-- MODULES: rendered from data/modules.json -->
+    <!-- CHANGE: module text comes from your Google Sheet (Modules tab). Only the heading and intro here are edited in this file. -->
+    <section id="modules" class="mx-auto max-w-6xl px-6 py-16 text-center">
+      <p class="mb-2 text-xs font-semibold text-[#B8500A]">Modules</p>
+      <h2 class="sec-title">Training modules</h2>
+      <p class="sec-lead leading-relaxed text-muted">Three modules build on each other, from maths and science to
+        working AI projects. Choose one to see its details.</p>
+      <div id="modules-ui">
+        <p class="text-sm text-muted">Loading modules...</p>
+      </div>
+      <p id="modules-notice" class="mt-4 text-xs text-muted" role="status"></p>
+    </section>
+
+    <!-- STUDENTS -->
+    <!-- CHANGE: student section heading and text -->
+    <section class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-2">
+      <div>
+        <p class="mb-2 text-xs font-semibold text-[#B8500A]">For students</p>
+        <h2 class="sec-title">A brighter future starts with practical learning</h2>
+        <p class="mb-7 mt-4 leading-relaxed text-muted">Students leave with a finished project, a presentation and a
+          portfolio page, all assessed against clear criteria.</p>
+        <button data-enroll="Student"
+          class="rounded-full bg-accent px-7 py-3 font-semibold text-ink hover:brightness-95">Get Started</button>
+      </div>
+      <div class="ring mx-auto h-[340px] w-[340px]">
+        <div class="photo-slot"><img src="images/lab2.jpg" alt="Describe the photo"></div>
+      </div>
+    </section>
+
+    <!-- OUTCOMES -->
+    <!-- CHANGE: outcome cards come from your Google Sheet (Outcomes tab, with image links). Only the heading and intro here are edited in this file. -->
+    <section class="dashed-band bg-navy py-16 text-center text-white">
+      <div class="mx-auto max-w-6xl px-6">
+        <p class="mb-2 text-xs font-semibold text-[#FFB070]">Outcomes</p>
+        <h2 class="sec-title">What each group gains</h2>
+        <p class="sec-lead text-[#DDE4FA]">Outcomes of the training session, by audience.</p>
+        <div id="outcomes-ui" class="out-grid"></div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS: rendered from data/testimonials.json -->
+    <!-- CHANGE: testimonials come from your Google Sheet (Testimonials tab). Only the heading and intro here are edited in this file. -->
+    <section class="dashed-band bg-navy py-16 text-center text-white" id="testimonials">
+      <div class="mx-auto max-w-6xl px-6">
+        <p class="mb-2 text-xs font-semibold text-[#FFB070]">Testimonials</p>
+        <h2 class="sec-title">What educators and leaders say</h2>
+        <p class="sec-lead text-[#DDE4FA]">From school classrooms to university leadership.</p>
+        <div id="testimonials-ui">
+          <p class="text-sm">Loading...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAINERS -->
+    <!-- CHANGE: trainers come from your Google Sheet (Trainers tab: name, subject, bio, image, fit). Only the heading and intro here are edited in this file. -->
+    <section id="trainers" class="mx-auto max-w-6xl px-6 py-16 text-center">
+      <p class="mb-2 text-xs font-semibold text-[#B8500A]">Mentors</p>
+      <h2 class="sec-title">Meet your trainers</h2>
+      <p class="sec-lead text-muted">Educators who connect classroom learning to real projects.</p>
+      <div id="trainers-ui" class="trainer-grid"></div>
+    </section>
+  </main>
+
+  <!-- CTA + FOOTER -->
+  <!-- CHANGE: call-to-action text, footer description, project links, GitHub, LinkedIn and website links -->
+  <div class="relative z-10 mx-auto max-w-6xl px-6" id="contact">
+    <div class="cta-box mx-auto max-w-xl rounded-xl bg-white p-8 text-center">
+      <h2 class="mb-4 text-xl font-semibold">Ready to start your training session?</h2>
+      <button data-enroll="General"
+        class="rounded-full bg-accent px-7 py-3 font-semibold text-ink hover:brightness-95">Contact Us</button>
     </div>
   </div>
-</header>
-
-<main id="main">
-<!-- ACCOUNT (shown after Google sign-in) -->
-<section id="account" class="mx-auto hidden max-w-6xl px-6 pt-16">
-  <div class="rounded-2xl bg-white p-8 shadow-[0_4px_24px_rgba(27,35,64,.12)]">
-    <div class="flex flex-wrap items-start justify-between gap-4">
-      <div><p class="text-xs font-semibold text-[#B8500A]">Your account</p><h2 id="acc-name" class="text-2xl font-semibold"></h2><p id="acc-meta" class="text-sm text-muted"></p></div>
-      <div class="flex flex-wrap gap-3"><a href="trainer.html" class="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-ink">Open AI Trainer</a><button id="logout-btn" class="rounded-full border border-slate-300 px-5 py-2 text-sm font-medium">Sign out</button></div>
+  <footer class="-mt-24 bg-peach pb-10 pt-40 text-sm">
+    <div class="mx-auto grid max-w-6xl gap-8 px-6 md:grid-cols-[2fr_1fr_1fr_1fr]">
+      <div>
+        <div class="mb-3 flex items-center gap-2 text-lg font-bold"><span
+            class="grid h-9 w-9 place-items-center rounded-full bg-brand text-sm text-white">MI</span>Mind Ignite</div>
+        <p class="max-w-xs leading-relaxed">STEM to AI training for students and teachers, by Rizwan Ali.</p>
+      </div>
+      <div><b class="mb-3 block">Program</b><a class="mb-2 block" href="#modules">Modules</a><a class="mb-2 block"
+          href="#pathway">Pathway</a><a class="mb-2 block" href="#trainers">Trainers</a></div>
+      <div><b class="mb-3 block">Projects</b><a class="mb-2 block"
+          href="https://khanriyazi.github.io/Prompt_Project/#/home">Prompt Studio</a><a class="mb-2 block"
+          href="https://khanriyazi.github.io/Analyst-lab/">Analyst Lab</a><a class="mb-2 block"
+          href="https://khanriyazi.github.io/AgenticAI-LMS-Pro/">AgenticAI LMS</a></div>
+      <div><b class="mb-3 block">Contact</b><a class="mb-2 block" href="https://khanriyazi.in/">khanriyazi.in</a><a
+          class="mb-2 block" href="https://github.com/KhanRiyazi">GitHub</a><a class="mb-2 block"
+          href="https://www.linkedin.com/in/rizwan-ali-389660156/">LinkedIn</a></div>
     </div>
-    <div class="mt-6 grid gap-6 md:grid-cols-2">
-      <div><h3 class="mb-2 font-semibold">My modules</h3><ul id="acc-enr" class="space-y-1.5 text-sm"></ul></div>
-      <div><h3 class="mb-2 font-semibold">My results</h3><ul id="acc-res" class="space-y-1.5 text-sm"></ul></div>
+    <div class="mx-auto mt-10 flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 text-xs">
+      <p>&copy; <span id="year"></span> Mind Ignite by Rizwan Ali</p><button type="button" data-db-open
+        class="rounded-full border border-ink px-4 py-2 font-medium">My database (password)</button>
     </div>
-    <div id="admin" class="mt-8 hidden border-t pt-6"><div class="mb-3 flex flex-wrap items-center justify-between gap-3"><h3 class="font-semibold">Admin</h3><button id="admin-open" data-db-open type="button" class="rounded-full bg-navy px-5 py-2 text-sm font-semibold text-white">My database (Google Sheet)</button></div><h4 class="mb-2 text-sm font-medium">Pending registrations</h4><ul id="adm-list" class="space-y-2 text-sm"></ul></div>
-    <p id="acc-msg" role="status" class="mt-4 min-h-[1.5rem] text-sm text-navy"></p>
-  </div>
-</section>
+  </footer>
 
-<!-- DIGITAL NOTES (signed-in learners see to-dos, links and images; admin edits) -->
-<section id="notes" class="mx-auto hidden max-w-6xl px-6 pt-10">
-  <div class="rounded-2xl bg-white p-8 shadow-[0_4px_24px_rgba(27,35,64,.12)]">
-    <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
-      <div><p class="text-xs font-semibold text-[#B8500A]">Digital notes</p><h2 class="text-2xl font-semibold">Session instructions</h2><p class="text-sm text-muted">Your to-do list, links and images for each session.</p></div>
-      <button id="note-new" type="button" class="hidden rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-ink">New note</button>
+  <!-- Login / register dialog -->
+  <dialog id="login-dialog" class="w-[min(92vw,440px)] rounded-2xl p-0" aria-labelledby="login-title">
+    <div class="space-y-5 p-7">
+      <h2 id="login-title" class="text-xl font-semibold">Login or register</h2>
+      <div>
+        <p class="mb-2 text-sm font-medium">Already registered and approved?</p>
+        <div id="g-btn"></div>
+      </div>
+      <div class="border-t pt-5">
+        <p class="mb-2 text-sm font-medium">New here?</p>
+        <a id="reg-link" target="_blank" rel="noopener"
+          class="inline-block rounded-full bg-accent px-6 py-3 font-semibold text-ink">Register with Google Form</a>
+        <p class="mt-2 text-xs text-muted">Use the same Google email you will sign in with. We email you when your
+          account is approved.</p>
+      </div>
+      <p id="login-msg" role="status" class="min-h-[1.5rem] text-sm text-navy"></p>
+      <button type="button" id="login-close"
+        class="rounded-full border border-slate-300 px-6 py-2.5 text-sm font-medium">Close</button>
     </div>
-    <div id="notes-list" class="grid gap-5 md:grid-cols-2"></div>
-    <p id="notes-msg" role="status" class="mt-4 min-h-[1.5rem] text-sm text-navy"></p>
-  </div>
-</section>
-
-<!-- FEATURES -->
-<!-- CHANGE: the 4 feature titles and sentences -->
-<section id="pathway" class="mx-auto max-w-6xl px-6 py-16 text-center">
-  <p class="mb-2 text-xs font-semibold text-[#B8500A]">Features</p>
-  <h2 class="sec-title">Our program features</h2>
-  <p class="sec-lead leading-relaxed text-muted">Everything a school needs to run a serious STEM and AI training session.</p>
-  <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-    <div><div class="mx-auto mb-4 grid h-[72px] w-[72px] place-items-center rounded-full bg-[#FCE4E4] ring-8 ring-brand/5"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4B5EAA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg></div><h3 class="font-semibold">Progress Plan</h3><p class="mt-2 text-sm leading-relaxed text-muted">Clear learning goals and checkpoints for every stage.</p></div>
-    <div><div class="mx-auto mb-4 grid h-[72px] w-[72px] place-items-center rounded-full bg-[#DDF3E4] ring-8 ring-brand/5"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4B5EAA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v6L4 19a2 2 0 002 2h12a2 2 0 002-2L15 9V3M8 3h8"/></svg></div><h3 class="font-semibold">Hands-on Labs</h3><p class="mt-2 text-sm leading-relaxed text-muted">Coding, robotics and data practice, not only lectures.</p></div>
-    <div><div class="mx-auto mb-4 grid h-[72px] w-[72px] place-items-center rounded-full bg-[#DCE4FA] ring-8 ring-brand/5"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4B5EAA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><h3 class="font-semibold">Project Mentoring</h3><p class="mt-2 text-sm leading-relaxed text-muted">Trainer feedback from first idea to final presentation.</p></div>
-    <div><div class="mx-auto mb-4 grid h-[72px] w-[72px] place-items-center rounded-full bg-[#F1E0F7] ring-8 ring-brand/5"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#4B5EAA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 3-5 6-5M22 20c0-3-3-5-6-5"/></svg></div><h3 class="font-semibold">Teacher Community</h3><p class="mt-2 text-sm leading-relaxed text-muted">Share lesson plans and results with other educators.</p></div>
-  </div>
-</section>
-
-<!-- TEACHERS -->
-<!-- CHANGE: teacher section heading, text and button -->
-<section class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-2">
-  <div class="ring mx-auto h-[340px] w-[340px]"><div class="photo-slot">Teacher photo</div></div>
-  <div>
-    <p class="mb-2 text-xs font-semibold text-[#B8500A]">For teachers</p>
-    <h2 class="sec-title">Bring this training to your school and teach with confidence</h2>
-    <p class="mb-7 mt-4 leading-relaxed text-muted">Teachers receive session plans, lab guides and assessment checklists for each stage, so every class follows the same academic standard.</p>
-    <button data-enroll="Teacher session" class="rounded-full bg-accent px-7 py-3 font-semibold text-ink hover:brightness-95">Request a session</button>
-  </div>
-</section>
-
-<!-- MODULES: rendered from data/modules.json -->
-<!-- CHANGE: module text comes from your Google Sheet (Modules tab). Only the heading and intro here are edited in this file. -->
-<section id="modules" class="mx-auto max-w-6xl px-6 py-16 text-center">
-  <p class="mb-2 text-xs font-semibold text-[#B8500A]">Modules</p>
-  <h2 class="sec-title">Training modules</h2>
-  <p class="sec-lead leading-relaxed text-muted">Three modules build on each other, from maths and science to working AI projects. Choose one to see its details.</p>
-  <div id="modules-ui"><p class="text-sm text-muted">Loading modules...</p></div>
-  <p id="modules-notice" class="mt-4 text-xs text-muted" role="status"></p>
-</section>
-
-<!-- STUDENTS -->
-<!-- CHANGE: student section heading and text -->
-<section class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-2">
-  <div>
-    <p class="mb-2 text-xs font-semibold text-[#B8500A]">For students</p>
-    <h2 class="sec-title">A brighter future starts with practical learning</h2>
-    <p class="mb-7 mt-4 leading-relaxed text-muted">Students leave with a finished project, a presentation and a portfolio page, all assessed against clear criteria.</p>
-    <button data-enroll="Student" class="rounded-full bg-accent px-7 py-3 font-semibold text-ink hover:brightness-95">Get Started</button>
-  </div>
-  <div class="ring mx-auto h-[340px] w-[340px]"><div class="photo-slot">Student photo</div></div>
-</section>
-
-<!-- OUTCOMES -->
-<!-- CHANGE: outcome cards come from your Google Sheet (Outcomes tab, with image links). Only the heading and intro here are edited in this file. -->
-<section class="dashed-band bg-navy py-16 text-center text-white">
-  <div class="mx-auto max-w-6xl px-6">
-    <p class="mb-2 text-xs font-semibold text-[#FFB070]">Outcomes</p>
-    <h2 class="sec-title">What each group gains</h2>
-    <p class="sec-lead text-[#DDE4FA]">Outcomes of the training session, by audience.</p>
-    <div id="outcomes-ui" class="out-grid"></div>
-  </div>
-</section>
-
-<!-- TESTIMONIALS: rendered from data/testimonials.json -->
-<!-- CHANGE: testimonials come from your Google Sheet (Testimonials tab). Only the heading and intro here are edited in this file. -->
-<section class="dashed-band bg-navy py-16 text-center text-white" id="testimonials">
-  <div class="mx-auto max-w-6xl px-6">
-    <p class="mb-2 text-xs font-semibold text-[#FFB070]">Testimonials</p>
-    <h2 class="sec-title">What educators and leaders say</h2>
-    <p class="sec-lead text-[#DDE4FA]">From school classrooms to university leadership.</p>
-    <div id="testimonials-ui"><p class="text-sm">Loading...</p></div>
-  </div>
-</section>
-
-<!-- TRAINERS -->
-<!-- CHANGE: trainers come from your Google Sheet (Trainers tab: name, subject, bio, image, fit). Only the heading and intro here are edited in this file. -->
-<section id="trainers" class="mx-auto max-w-6xl px-6 py-16 text-center">
-  <p class="mb-2 text-xs font-semibold text-[#B8500A]">Mentors</p>
-  <h2 class="sec-title">Meet your trainers</h2>
-  <p class="sec-lead text-muted">Educators who connect classroom learning to real projects.</p>
-  <div id="trainers-ui" class="trainer-grid"></div>
-</section>
-</main>
-
-<!-- CTA + FOOTER -->
-<!-- CHANGE: call-to-action text, footer description, project links, GitHub, LinkedIn and website links -->
-<div class="relative z-10 mx-auto max-w-6xl px-6" id="contact">
-  <div class="cta-box mx-auto max-w-xl rounded-xl bg-white p-8 text-center">
-    <h2 class="mb-4 text-xl font-semibold">Ready to start your training session?</h2>
-    <button data-enroll="General" class="rounded-full bg-accent px-7 py-3 font-semibold text-ink hover:brightness-95">Contact Us</button>
-  </div>
-</div>
-<footer class="-mt-24 bg-peach pb-10 pt-40 text-sm">
-  <div class="mx-auto grid max-w-6xl gap-8 px-6 md:grid-cols-[2fr_1fr_1fr_1fr]">
-    <div><div class="mb-3 flex items-center gap-2 text-lg font-bold"><span class="grid h-9 w-9 place-items-center rounded-full bg-brand text-sm text-white">MI</span>Mind Ignite</div><p class="max-w-xs leading-relaxed">STEM to AI training for students and teachers, by Rizwan Ali.</p></div>
-    <div><b class="mb-3 block">Program</b><a class="mb-2 block" href="#modules">Modules</a><a class="mb-2 block" href="#pathway">Pathway</a><a class="mb-2 block" href="#trainers">Trainers</a></div>
-    <div><b class="mb-3 block">Projects</b><a class="mb-2 block" href="https://khanriyazi.github.io/Prompt_Project/#/home">Prompt Studio</a><a class="mb-2 block" href="https://khanriyazi.github.io/Analyst-lab/">Analyst Lab</a><a class="mb-2 block" href="https://khanriyazi.github.io/AgenticAI-LMS-Pro/">AgenticAI LMS</a></div>
-    <div><b class="mb-3 block">Contact</b><a class="mb-2 block" href="https://khanriyazi.in/">khanriyazi.in</a><a class="mb-2 block" href="https://github.com/KhanRiyazi">GitHub</a><a class="mb-2 block" href="https://www.linkedin.com/in/rizwan-ali-389660156/">LinkedIn</a></div>
-  </div>
-  <div class="mx-auto mt-10 flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 text-xs"><p>&copy; <span id="year"></span> Mind Ignite by Rizwan Ali</p><button type="button" data-db-open class="rounded-full border border-ink px-4 py-2 font-medium">My database (password)</button></div>
-</footer>
-
-<!-- Login / register dialog -->
-<dialog id="login-dialog" class="w-[min(92vw,440px)] rounded-2xl p-0" aria-labelledby="login-title">
-  <div class="space-y-5 p-7">
-    <h2 id="login-title" class="text-xl font-semibold">Login or register</h2>
-    <div><p class="mb-2 text-sm font-medium">Already registered and approved?</p><div id="g-btn"></div></div>
-    <div class="border-t pt-5"><p class="mb-2 text-sm font-medium">New here?</p>
-      <a id="reg-link" target="_blank" rel="noopener" class="inline-block rounded-full bg-accent px-6 py-3 font-semibold text-ink">Register with Google Form</a>
-      <p class="mt-2 text-xs text-muted">Use the same Google email you will sign in with. We email you when your account is approved.</p></div>
-    <p id="login-msg" role="status" class="min-h-[1.5rem] text-sm text-navy"></p>
-    <button type="button" id="login-close" class="rounded-full border border-slate-300 px-6 py-2.5 text-sm font-medium">Close</button>
-  </div>
-</dialog>
-<!-- Admin backend viewer (password + Google admin sign-in) -->
-<dialog id="admin-dialog" class="w-[min(96vw,1040px)] rounded-2xl p-0" aria-labelledby="adm-title">
-  <div class="p-6">
-    <div class="mb-4 flex items-center justify-between gap-3"><h2 id="adm-title" class="text-xl font-semibold">My database (Google Sheet)</h2><button id="adm-close" type="button" class="rounded-full border border-slate-300 px-4 py-2 text-sm font-medium">Close</button></div>
-    <form id="adm-lock" class="max-w-sm space-y-3">
-      <label for="adm-pw" class="block text-sm font-medium">Admin password</label>
-      <input id="adm-pw" type="password" autocomplete="current-password" class="w-full rounded-lg border border-slate-300 px-4 py-3">
-      <button type="submit" class="rounded-full bg-accent px-6 py-3 font-semibold text-ink">Unlock</button>
+  </dialog>
+  <!-- Admin backend viewer (password + Google admin sign-in) -->
+  <dialog id="admin-dialog" class="w-[min(96vw,1040px)] rounded-2xl p-0" aria-labelledby="adm-title">
+    <div class="p-6">
+      <div class="mb-4 flex items-center justify-between gap-3">
+        <h2 id="adm-title" class="text-xl font-semibold">My database (Google Sheet)</h2><button id="adm-close"
+          type="button" class="rounded-full border border-slate-300 px-4 py-2 text-sm font-medium">Close</button>
+      </div>
+      <form id="adm-lock" class="max-w-sm space-y-3">
+        <label for="adm-pw" class="block text-sm font-medium">Admin password</label>
+        <input id="adm-pw" type="password" autocomplete="current-password"
+          class="w-full rounded-lg border border-slate-300 px-4 py-3">
+        <button type="submit" class="rounded-full bg-accent px-6 py-3 font-semibold text-ink">Unlock</button>
+      </form>
+      <div id="adm-view" class="hidden">
+        <div class="mb-3 flex flex-wrap items-center gap-3">
+          <div id="adm-tabs" class="flex flex-wrap gap-2" aria-label="Backend sheets"></div>
+          <input id="adm-search" type="search" placeholder="Search rows" aria-label="Search rows"
+            class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
+          <button id="adm-refresh" type="button"
+            class="rounded-full border border-slate-300 px-4 py-2 text-sm font-medium">Refresh</button>
+          <a id="adm-sheet" target="_blank" rel="noopener"
+            class="rounded-full border border-slate-300 px-4 py-2 text-sm font-medium">Open Google Sheet</a>
+          <button id="adm-lockbtn" type="button"
+            class="rounded-full bg-ink px-4 py-2 text-sm font-medium text-white">Lock</button>
+        </div>
+        <div class="mb-3 flex flex-wrap items-center gap-3 rounded-lg bg-slate-50 p-3 text-sm">
+          <label for="adm-img" class="font-medium">Upload an image for a module or testimonial:</label>
+          <input id="adm-img" type="file" accept="image/*">
+          <input id="adm-img-url" readonly aria-label="Uploaded image link"
+            class="min-w-[220px] flex-1 rounded border border-slate-300 px-2 py-1 text-xs"
+            placeholder="The link appears here. Paste it in the Sheet.">
+          <button id="adm-img-copy" type="button"
+            class="rounded-full border border-slate-300 px-3 py-1 text-xs font-medium">Copy link</button>
+        </div>
+        <div class="max-h-[60vh] overflow-auto rounded-lg border">
+          <table id="adm-table" class="min-w-full text-left text-xs"></table>
+        </div>
+      </div>
+      <p id="adm-msg" role="status" class="mt-3 min-h-[1.5rem] text-sm text-navy"></p>
+    </div>
+  </dialog>
+  <!-- Note editor (admin) -->
+  <dialog id="note-dialog" class="w-[min(96vw,620px)] rounded-2xl p-0" aria-labelledby="note-title-h">
+    <form id="note-form" class="space-y-4 p-6">
+      <h2 id="note-title-h" class="text-xl font-semibold">Session note</h2>
+      <div><label for="n-title" class="mb-1 block text-sm font-medium">Title</label><input id="n-title" name="title"
+          required maxlength="150" class="w-full rounded-lg border border-slate-300 px-4 py-2.5"></div>
+      <div><label for="n-module" class="mb-1 block text-sm font-medium">Show to</label><select id="n-module"
+          name="module" class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5"></select></div>
+      <div><label for="n-body" class="mb-1 block text-sm font-medium">Instructions</label><textarea id="n-body"
+          name="body" rows="4" maxlength="4000"
+          class="w-full rounded-lg border border-slate-300 px-4 py-2.5"></textarea></div>
+      <div><label for="n-items" class="mb-1 block text-sm font-medium">To-do list (one item per line)</label><textarea
+          id="n-items" name="items" rows="4" class="w-full rounded-lg border border-slate-300 px-4 py-2.5"></textarea>
+      </div>
+      <div><label for="n-links" class="mb-1 block text-sm font-medium">Links (one per line: Label ::
+          https://link)</label><textarea id="n-links" name="links" rows="3"
+          class="w-full rounded-lg border border-slate-300 px-4 py-2.5"></textarea></div>
+      <div><label for="n-images" class="mb-1 block text-sm font-medium">Images (https links, one per
+          line)</label><textarea id="n-images" name="images" rows="3"
+          class="w-full rounded-lg border border-slate-300 px-4 py-2.5"></textarea>
+        <label for="note-file" class="mt-2 block text-sm font-medium">Or upload images (saved to your Google
+          Drive)</label><input id="note-file" type="file" accept="image/*" multiple class="text-sm">
+      </div>
+      <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="published"
+          class="h-4 w-4 accent-[#4B5EAA]"> Published (visible to learners)</label>
+      <p id="note-msg" role="status" class="min-h-[1.5rem] text-sm text-navy"></p>
+      <div class="flex flex-wrap gap-3"><button type="submit"
+          class="rounded-full bg-accent px-6 py-2.5 font-semibold text-ink">Save note</button><button type="button"
+          id="note-close" class="rounded-full border border-slate-300 px-6 py-2.5 font-medium">Cancel</button><button
+          type="button" id="note-del"
+          class="hidden rounded-full border border-red-300 px-6 py-2.5 font-medium text-red-700">Delete</button></div>
     </form>
-    <div id="adm-view" class="hidden">
-      <div class="mb-3 flex flex-wrap items-center gap-3">
-        <div id="adm-tabs" class="flex flex-wrap gap-2" aria-label="Backend sheets"></div>
-        <input id="adm-search" type="search" placeholder="Search rows" aria-label="Search rows" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
-        <button id="adm-refresh" type="button" class="rounded-full border border-slate-300 px-4 py-2 text-sm font-medium">Refresh</button>
-        <a id="adm-sheet" target="_blank" rel="noopener" class="rounded-full border border-slate-300 px-4 py-2 text-sm font-medium">Open Google Sheet</a>
-        <button id="adm-lockbtn" type="button" class="rounded-full bg-ink px-4 py-2 text-sm font-medium text-white">Lock</button>
-      </div>
-      <div class="mb-3 flex flex-wrap items-center gap-3 rounded-lg bg-slate-50 p-3 text-sm">
-        <label for="adm-img" class="font-medium">Upload an image for a module or testimonial:</label>
-        <input id="adm-img" type="file" accept="image/*">
-        <input id="adm-img-url" readonly aria-label="Uploaded image link" class="min-w-[220px] flex-1 rounded border border-slate-300 px-2 py-1 text-xs" placeholder="The link appears here. Paste it in the Sheet.">
-        <button id="adm-img-copy" type="button" class="rounded-full border border-slate-300 px-3 py-1 text-xs font-medium">Copy link</button>
-      </div>
-      <div class="max-h-[60vh] overflow-auto rounded-lg border"><table id="adm-table" class="min-w-full text-left text-xs"></table></div>
-    </div>
-    <p id="adm-msg" role="status" class="mt-3 min-h-[1.5rem] text-sm text-navy"></p>
-  </div>
-</dialog>
-<!-- Note editor (admin) -->
-<dialog id="note-dialog" class="w-[min(96vw,620px)] rounded-2xl p-0" aria-labelledby="note-title-h">
-  <form id="note-form" class="space-y-4 p-6">
-    <h2 id="note-title-h" class="text-xl font-semibold">Session note</h2>
-    <div><label for="n-title" class="mb-1 block text-sm font-medium">Title</label><input id="n-title" name="title" required maxlength="150" class="w-full rounded-lg border border-slate-300 px-4 py-2.5"></div>
-    <div><label for="n-module" class="mb-1 block text-sm font-medium">Show to</label><select id="n-module" name="module" class="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5"></select></div>
-    <div><label for="n-body" class="mb-1 block text-sm font-medium">Instructions</label><textarea id="n-body" name="body" rows="4" maxlength="4000" class="w-full rounded-lg border border-slate-300 px-4 py-2.5"></textarea></div>
-    <div><label for="n-items" class="mb-1 block text-sm font-medium">To-do list (one item per line)</label><textarea id="n-items" name="items" rows="4" class="w-full rounded-lg border border-slate-300 px-4 py-2.5"></textarea></div>
-    <div><label for="n-links" class="mb-1 block text-sm font-medium">Links (one per line: Label :: https://link)</label><textarea id="n-links" name="links" rows="3" class="w-full rounded-lg border border-slate-300 px-4 py-2.5"></textarea></div>
-    <div><label for="n-images" class="mb-1 block text-sm font-medium">Images (https links, one per line)</label><textarea id="n-images" name="images" rows="3" class="w-full rounded-lg border border-slate-300 px-4 py-2.5"></textarea>
-      <label for="note-file" class="mt-2 block text-sm font-medium">Or upload images (saved to your Google Drive)</label><input id="note-file" type="file" accept="image/*" multiple class="text-sm"></div>
-    <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="published" class="h-4 w-4 accent-[#4B5EAA]"> Published (visible to learners)</label>
-    <p id="note-msg" role="status" class="min-h-[1.5rem] text-sm text-navy"></p>
-    <div class="flex flex-wrap gap-3"><button type="submit" class="rounded-full bg-accent px-6 py-2.5 font-semibold text-ink">Save note</button><button type="button" id="note-close" class="rounded-full border border-slate-300 px-6 py-2.5 font-medium">Cancel</button><button type="button" id="note-del" class="hidden rounded-full border border-red-300 px-6 py-2.5 font-medium text-red-700">Delete</button></div>
-  </form>
-</dialog>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
-<script src="js/config.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/admin.js"></script>
-<script src="js/notes.js"></script>
-<script src="js/modules-default.js"></script>
-<script src="js/main.js"></script>
+  </dialog>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/notes.js"></script>
+  <script src="js/modules-default.js"></script>
+  <script src="js/main.js"></script>
 </body>
+
 </html>

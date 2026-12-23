@@ -1,11 +1,42 @@
 {
   "_help": "Add only real, permitted testimonials. Set consent to true after the person agrees to publish. Entries without consent are never shown.",
   "groups": [
-    { "key": "students",  "label": "Students",        "level": "School to university", "items": [] },
-    { "key": "teachers",  "label": "Teachers",        "level": "School to university", "items": [] },
-    { "key": "principals","label": "Principals",      "level": "School",               "items": [] },
-    { "key": "chairman",  "label": "Chairman",        "level": "School and college",   "items": [] },
-    { "key": "vc",        "label": "Vice Chancellor", "level": "University",           "items": [] }
+    {
+      "key": "students",
+      "label": "Students",
+      "level": "School to university",
+      "items": []
+    },
+    {
+      "key": "teachers",
+      "label": "Teachers",
+      "level": "School to university",
+      "items": []
+    },
+    {
+      "key": "principals",
+      "label": "Principals",
+      "level": "School",
+      "items": []
+    },
+    {
+      "key": "chairman",
+      "label": "Chairman",
+      "level": "School and college",
+      "items": []
+    },
+    {
+      "key": "vc",
+      "label": "Vice Chancellor",
+      "level": "University",
+      "items": []
+    }
   ],
-  "_example_item": { "name": "Full name", "role": "Role", "institution": "School or university", "quote": "Their own words.", "consent": true }
+  "_example_item": {
+    "name": "Full name",
+    "role": "Role",
+    "institution": "School or university",
+    "quote": "Their own words.",
+    "consent": true
+  }
 }

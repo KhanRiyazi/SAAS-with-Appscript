@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Trainer | STEM to AI practice</title>
+<meta name="description" content="Practise explaining your project out loud. Get a score and simple tips from your AI Trainer.">
+<meta name="theme-color" content="#26094f">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format('woff2')}
+:root{--p:#6b3fd1;--p2:#8b5cf6;--deep:#26094f;--rail:#3a1a73;--lav:#f4f0fd;--lav2:#e8dffb;--ink:#1d1a2b;--mut:#6b6880;--line:#e4def3;--red:#e5484d;--ok:#1f9d6b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;font-family:Inter,"Segoe UI",system-ui,sans-serif;color:var(--ink);font-size:15px;line-height:1.5;background:linear-gradient(160deg,#eadff9 0%,#f7f3ff 45%,#e4d9fb 100%);padding:28px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--p2);outline-offset:2px;border-radius:8px}
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:88px 1fr;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px rgba(60,20,120,.18);min-height:calc(100vh - 56px)}
+/* left rail */
+.rail{background:var(--deep);display:flex;flex-direction:column;align-items:center;gap:18px;padding:22px 0}
+.logo{width:50px;height:50px;border-radius:14px;background:var(--p);display:grid;place-items:center;color:#fff;font-size:26px;margin-bottom:14px}
+.rail nav{display:flex;flex-direction:column;gap:16px}
+.rail button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);font-size:19px;display:grid;place-items:center;transition:.2s}
+.rail button:hover{background:rgba(255,255,255,.26)}.rail button.on{background:#7c58d6;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+/* header */
+.content{display:flex;flex-direction:column;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 32px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.top small{color:var(--mut);display:block;font-size:14px}.top h1{margin:0;font-size:28px;letter-spacing:-.02em;line-height:1.15}
+.tools{display:flex;align-items:center;gap:12px}
+.sel{position:relative;display:flex;align-items:center;gap:10px;font-weight:600}
+.sel i{width:20px;height:20px;border:2px solid #f2b138;border-radius:6px;flex:none;background:linear-gradient(#f2b138,#f2b138) center/2px 100% no-repeat,linear-gradient(#f2b138,#f2b138) center/100% 2px no-repeat}
+.sel select{appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6880' stroke-width='2' fill='none'/%3E%3C/svg%3E") right 2px center no-repeat;font:600 16px Inter,sans-serif;color:var(--ink);padding:8px 24px 8px 0;max-width:210px;cursor:pointer}
+.ic{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--mut)}
+.ic:hover{border-color:var(--p2)}.me{width:38px;height:38px;border-radius:50%;background:var(--lav2);color:var(--p);font-weight:700;font-size:13px;display:grid;place-items:center}
+/* main grid */
+.grid{display:grid;grid-template-columns:1.12fr 1fr;flex:1;min-height:0}
+.stage{margin:26px 0 26px 32px;border-radius:22px;background:linear-gradient(180deg,#f4f0fd,#ece4fb);display:flex;flex-direction:column;align-items:center;padding:26px 22px 18px;gap:12px;min-width:0}
+.avwrap{display:grid;place-items:center;width:300px;height:300px;max-width:100%;position:relative;margin-top:8px}
+.rg{position:absolute;border-radius:50%;inset:0;background:rgba(139,92,246,.10)}
+.rg.r2{inset:30px;background:rgba(139,92,246,.16)}.rg.r1{inset:58px;background:#fff;box-shadow:0 8px 30px rgba(107,63,209,.18)}
+.recording .rg.r3{animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.92);opacity:1}100%{transform:scale(1.12);opacity:0}}
+.rg.r3{inset:0;background:transparent;border:2px solid rgba(139,92,246,.45)}
+.coach{position:relative;width:150px;height:150px;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,#efe7ff,#d9c8fb);display:grid;place-items:end center}
+.coach svg{width:118px;margin-bottom:-6px}
+.nm{background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 12px;font-size:12px;color:var(--mut)}
+.ask{margin:2px 0 0;text-align:center;font-size:17px;font-weight:500;max-width:30em;line-height:1.45}
+.listen{background:none;border:0;color:var(--p);font-weight:600;font-size:14px;padding:4px 8px}
+.controls{margin-top:auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 4px 14px rgba(107,63,209,.08);flex-wrap:wrap}
+.pill{border-radius:999px;border:1px solid #cfc4ea;background:#fff;padding:8px 16px;font-size:14px;font-weight:500;min-height:40px}
+.pill:hover{border-color:var(--p)}.pill:disabled{opacity:.4;cursor:default}
+.pri{background:var(--p);border-color:var(--p);color:#fff;font-weight:600}.pri:hover{background:#5a31bd;border-color:#5a31bd}
+.clock{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;font-size:14px}.clock i{width:9px;height:9px;border-radius:50%;background:#b9b3c9}
+.recording .clock i{background:var(--red);animation:blink 1s infinite}@keyframes blink{50%{opacity:.25}}
+/* right side */
+.side{padding:26px 32px 26px 26px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.score{display:flex;justify-content:space-between;align-items:center;background:var(--lav);border-radius:14px;padding:16px 20px;font-weight:600}
+.score b{font-size:20px}.score b span{color:var(--p2)}
+.qno{color:var(--mut);font-size:13px;margin:2px 0 -4px}
+.qcard{border:1.5px solid var(--p2);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.qcard h2{margin:0;font-size:16px;line-height:1.4;font-weight:600}
+.qs{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:13px}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.step button{width:34px;height:34px;border:0;background:#fff;font-size:18px;color:var(--p)}.step button:hover{background:var(--lav)}
+.step b{min-width:48px;text-align:center;color:var(--ink);font-size:15px}
+.tip{margin:0;color:var(--mut);font-size:14px}
+.ai h3{margin:0 0 8px;font-size:14px;color:var(--p);display:flex;gap:6px}
+.aibox{background:var(--lav);border-radius:12px;padding:12px 14px;font-size:14px;display:grid;gap:6px}
+.aibox .g{color:var(--ok)}.aibox .t{color:#8a4b00}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{background:var(--lav);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--mut)}.chips b{color:var(--ink)}
+label.l{font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:15px/1.5 Inter,sans-serif;color:var(--ink);resize:vertical;min-height:96px;background:#fff}
+textarea:focus{outline:2px solid var(--p2)}
+.link{background:none;border:0;color:var(--p);font-size:13px;padding:0;text-decoration:underline;text-underline-offset:3px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.back{background:none;border:0;color:var(--mut);padding:8px 4px;font-size:15px}.back:disabled{opacity:.35;cursor:default}
+.hint{font-size:13px;color:var(--mut);margin:0}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(520px,92vw);width:100%;box-shadow:0 30px 80px rgba(30,10,70,.35);color:var(--ink)}
+dialog::backdrop{background:rgba(38,9,79,.55)}
+.dlg{padding:24px 26px;display:grid;gap:12px}.dlg h2{margin:0;font-size:22px}.dlg ol,.dlg ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.dlg .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
+.big{font-size:44px;font-weight:700;color:var(--p);line-height:1}.rowsc{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:8px 0;font-size:14px}
+@media(max-width:900px){
+ body{padding:0}.shell{grid-template-columns:1fr;border-radius:0;min-height:100vh;box-shadow:none;padding-bottom:76px}
+ .rail{position:fixed;left:0;right:0;bottom:0;top:auto;flex-direction:row;justify-content:center;padding:10px;z-index:30;gap:0}.rail .logo{display:none}.rail nav{flex-direction:row;gap:18px}
+ .top{padding:16px 18px}.top h1{font-size:24px}.grid{grid-template-columns:1fr}
+ .stage{margin:16px 16px 0;padding:18px 14px 14px}.avwrap{width:250px;height:250px}.rg.r1{inset:46px}.rg.r2{inset:24px}.coach{width:130px;height:130px}.coach svg{width:100px}
+ .side{padding:16px}.controls{justify-content:center}}
+@media(max-width:420px){.tools .ic{display:none}.sel select{max-width:150px}.ask{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+[hidden]{display:none!important}
+/* ===== v2: trainer service (notes, sessions, library) ===== */
+.shell{grid-template-columns:96px 1fr}
+.rail{gap:10px;padding:18px 0}.rail nav{gap:6px;width:100%;align-items:center}
+.rail button{width:74px;height:62px;border-radius:16px;background:transparent;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:20px;line-height:1}
+.rail button span{font-size:10.5px;color:#d9ccf7;font-weight:500}.rail button:hover{background:rgba(255,255,255,.14)}.rail button.on{background:#7c58d6;box-shadow:none}.rail button.on span{color:#fff}
+.vlabel{color:var(--mut);display:block;font-size:14px}
+.book{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px}
+.page{padding:26px 32px 34px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.ph h2{margin:0;font-size:24px;letter-spacing:-.02em}.ph p{margin:4px 0 0;color:var(--mut)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grow{flex:1;min-width:0}
+.in{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font:15px/1.4 Inter,sans-serif;color:var(--ink);background:#fff;min-height:44px}.in:focus{outline:2px solid var(--p2)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.chipbar{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid #d9d0ee;background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;color:var(--mut);min-height:38px}.chip:hover{border-color:var(--p)}.chip.on{background:var(--p);border-color:var(--p);color:#fff}.chip.sm{padding:4px 11px;font-size:13px;min-height:32px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:var(--lav);border-radius:14px;padding:14px 16px}.stat b{display:block;font-size:26px;color:var(--p);line-height:1.1}.stat small{color:var(--mut)}
+.masonry{columns:3 250px;column-gap:14px}
+.note{break-inside:avoid;margin-bottom:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;transition:.15s}.note:hover{border-color:var(--p2);box-shadow:0 8px 20px rgba(107,63,209,.1)}.note.pin{border-color:#f2b138;background:#fffbf0}
+.note img{width:100%;border-radius:10px;margin-bottom:10px;display:block}.nh{display:flex;gap:8px;align-items:center}.nh b{flex:1;overflow-wrap:anywhere}.note p{white-space:pre-wrap;color:var(--mut);font-size:14px;margin:8px 0;overflow-wrap:anywhere}.note small{color:var(--mut)}
+.note a,.lk{color:var(--p);overflow-wrap:anywhere}.tg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.tg em{font-style:normal;font-size:12px;color:var(--p2)}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.sess{display:grid;gap:12px}.sess .card{display:grid;gap:8px}.sh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:flex-start}.sh b{font-size:16px}.sh small{color:var(--mut)}
+.sess details summary{cursor:pointer;color:var(--p);font-weight:600;font-size:14px}.sess dl{margin:8px 0 0;display:grid;gap:8px;font-size:14px}.sess dt{font-weight:600;font-size:13px;color:var(--mut)}.sess dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tags span{background:var(--lav);border-radius:999px;padding:3px 11px;font-size:13px;color:var(--mut)}.tags b{color:var(--ink)}
+.libgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.lcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}.lcard:hover{border-color:var(--p2)}
+.lcard .cat{font-size:12px;color:var(--p);font-weight:600;text-transform:uppercase;letter-spacing:.06em}.lcard b{font-size:16px;line-height:1.3;overflow-wrap:anywhere}.lcard p{margin:0;color:var(--mut);font-size:14px;flex:1}.lcard small{color:var(--mut);overflow-wrap:anywhere}
+.lcard .acts{display:flex;gap:8px;margin-top:8px}.mini{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-size:13px;min-height:36px;text-decoration:none;color:var(--ink)}.mini:hover{border-color:var(--p)}.mini.go{background:var(--p);border-color:var(--p);color:#fff;font-weight:600}.mini.on{color:#d28a00;border-color:#f2b138}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fgrid .full{grid-column:1/-1}.fgrid label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.dlg.wide{max-width:640px}dialog{max-height:92vh;overflow:auto}
+.warn{font-size:13px;color:#8a4b00;background:#fff6e5;border-radius:10px;padding:8px 12px;margin:0}
+@media(max-width:900px){
+ .shell{grid-template-columns:1fr}.rail{padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:0}.rail nav{flex-direction:row;overflow-x:auto;justify-content:space-between}
+ .rail button{flex:1;min-width:50px;width:auto;height:54px;font-size:19px;border-radius:12px;padding:0 2px}.rail button span{font-size:10px}
+ .page{padding:16px}.stats{grid-template-columns:repeat(2,1fr)}.masonry{columns:1}.fgrid{grid-template-columns:1fr}
+ .book{padding:8px 14px}.top{align-items:flex-start}.tools{flex-wrap:wrap;justify-content:flex-end}}
+@media(max-width:600px){#nQuick .grow{flex:1 1 100%}}
+@media(max-width:480px){.book .t{display:none}.book::before{content:'📅'}.ph h2{font-size:21px}.libgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell" id="app">
+  <aside class="rail">
+    <div class="logo" aria-hidden="true">✦</div>
+    <nav aria-label="Menu">
+      <button class="on" data-view="practice" aria-label="Practice"><i style="font-style:normal">🎤</i><span>Practice</span></button>
+      <button data-view="notes" aria-label="My notes"><i style="font-style:normal">📝</i><span>Notes</span></button>
+      <button data-view="sessions" aria-label="Session notes"><i style="font-style:normal">🗓️</i><span>Sessions</span></button>
+      <button data-view="library" aria-label="Library of links"><i style="font-style:normal">📚</i><span>Library</span></button>
+      <button data-dlg="progress" id="bProg" aria-label="My progress"><i style="font-style:normal">📈</i><span>Progress</span></button>
+      <button data-dlg="help" id="bHelp" aria-label="Help and backup"><i style="font-style:normal">❔</i><span>Help</span></button>
+    </nav>
+  </aside>
+  <div class="content">
+    <header class="top">
+      <div><small class="vlabel" id="vlabel">STEM → AI · Practice</small><h1>AI Trainer</h1></div>
+      <div class="tools">
+        <label class="sel" id="scnWrap"><i aria-hidden="true"></i><select id="scn" aria-label="Practice type"></select></label>
+        <a class="pill pri book" id="book" href="#"><span class="t">Book a session</span></a>
+        <button class="ic" id="bHelp2" aria-label="Help">?</button><span class="me" title="Trainer">RA</span>
+      </div>
+    </header>
+    <main class="grid" id="v-practice">
+      <section class="stage" id="stage" aria-label="Practice area">
+        <div class="avwrap"><div class="rg r3"></div><div class="rg r2"></div><div class="rg r1"></div>
+          <div class="coach" aria-hidden="true">
+            <svg viewBox="0 0 220 230"><defs><radialGradient id="h" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cdbcf5"/></radialGradient><radialGradient id="e" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#e7dcff"/><stop offset="1" stop-color="#7a45f0"/></radialGradient></defs>
+            <rect x="30" y="66" width="20" height="46" rx="10" fill="#a58be6"/><rect x="170" y="66" width="20" height="46" rx="10" fill="#a58be6"/>
+            <path d="M40 230 Q38 160 110 154 Q182 160 180 230Z" fill="url(#h)"/><rect x="92" y="136" width="36" height="22" rx="8" fill="#9a82df"/>
+            <rect x="46" y="28" width="128" height="116" rx="52" fill="url(#h)"/><rect x="60" y="50" width="100" height="70" rx="32" fill="#2a0f5c"/>
+            <circle cx="88" cy="82" r="11" fill="url(#e)"/><circle cx="132" cy="82" r="11" fill="url(#e)"/><path d="M98 102 Q110 111 122 102" stroke="#b79cff" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="110" cy="196" r="17" fill="#4b24a8"/><path d="M110 186 L118 196 L110 206 L102 196Z" fill="#cdbcf5"/></svg>
+          </div>
+        </div>
+        <span class="nm">Coach Nova · rule-based tips</span>
+        <p class="ask" id="ask"></p>
+        <button class="listen" id="listen">🔊 Listen to the question</button>
+        <div class="controls">
+          <button class="pill" id="restart">↺ Restart</button>
+          <span class="clock"><i></i><b id="clock">00:00</b><span>/ <span id="max">5:00</span></span></span>
+          <button class="pill pri" id="rec">Start recording</button>
+        </div>
+      </section>
+      <section class="side" aria-label="Score and feedback">
+        <div class="score"><span>Overall score</span><b><span>✦</span> <span id="overall" style="color:inherit">–</span>/5</b></div>
+        <p class="qno" id="qno"></p>
+        <article class="qcard">
+          <h2 id="qtext"></h2>
+          <div class="qs"><div class="step"><button id="minus" aria-label="Lower score">−</button><b id="qs">–</b><button id="plus" aria-label="Raise score">+</button></div><span id="who"></span></div>
+          <p class="tip" id="tip"></p>
+          <button class="link" id="rubricLink" style="text-align:left">How is this scored?</button>
+          <div class="ai"><h3>✦ Answer by AI Coach</h3><div class="aibox" id="aibox"></div></div>
+        </article>
+        <div class="chips" id="chips" aria-label="Delivery"></div>
+        <div>
+          <label class="l" for="tx"><span>Your answer (speak, or type here)</span><button class="link" id="sample">Load a sample answer</button></label>
+          <textarea id="tx" placeholder="Press Start recording and speak, or type your answer here."></textarea>
+          <p class="hint" id="note"></p>
+        </div>
+        <div class="nav"><button class="back" id="back">‹ Back</button><button class="pill pri" id="next">Next ›</button></div>
+      </section>
+    </main>
+    <section class="page" id="v-notes" hidden aria-label="My notes">
+      <div class="ph"><h2>My notes</h2><p>Ideas, lesson points, links and photos. Saved in this browser.</p></div>
+      <form class="row" id="nQuick"><input class="in grow" id="nQ" placeholder="Quick note, or paste a link, then press Enter" aria-label="Quick note"><button class="pill pri">Add</button><button type="button" class="pill" id="nNew">+ Full note</button></form>
+      <div class="chipbar" id="nKinds"></div>
+      <div class="row"><input class="in grow" id="nSearch" placeholder="Search notes" aria-label="Search notes"><button class="pill" id="nExport">⬇ Markdown</button></div>
+      <div class="chipbar" id="nTags"></div>
+      <div class="masonry" id="nList"></div>
+    </section>
+    <section class="page" id="v-sessions" hidden aria-label="Training session notes">
+      <div class="row" style="justify-content:space-between"><div class="ph"><h2>Training sessions</h2><p>Write a short note after every session. Use counts, not student names.</p></div><div class="row"><button class="pill" id="sExport">⬇ CSV</button><button class="pill pri" id="sNew">+ New session note</button></div></div>
+      <div class="stats" id="sStats"></div>
+      <div class="sess" id="sList"></div>
+    </section>
+    <section class="page" id="v-library" hidden aria-label="Library of useful links">
+      <div class="row" style="justify-content:space-between"><div class="ph"><h2>Library</h2><p>Videos, wiki, blogs, courses and tools for STEM to AI. Opens in a new tab.</p></div><button class="pill pri" id="lAdd">+ Add my link</button></div>
+      <input class="in" id="lSearch" placeholder="Search the library" aria-label="Search the library">
+      <div class="chipbar" id="lCats"></div>
+      <div class="libgrid" id="lList"></div>
+      <p class="hint">Links are chosen from well-known official sites. Websites change, so if one stops working, tell your trainer or use + Add my link.</p>
+    </section>
+
+  </div>
+</div>
+
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+<dialog id="ned"><div class="dlg wide" id="nedBody"></div></dialog>
+<dialog id="sed"><div class="dlg wide" id="sedBody"></div></dialog>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), MAX = 300;
+  /* ---- practice types. Edit questions and keywords here. ---- */
+  const SC = [
+    { name: 'Project pitch', ask: 'Tell me about your project. Explain the problem, how it works, and what you learned.', crit: [
+      { q: 'Explained the problem your project solves?', keys: ['problem', 'because', 'need', 'struggle', 'difficult', 'people', 'students', 'so that', 'solve'], tip: 'Start with one sentence: "People have a problem with ___ because ___."' },
+      { q: 'Described how it works, step by step?', keys: ['first', 'then', 'next', 'after', 'finally', 'step', 'input', 'output', 'works'], tip: 'Use the words first, then, next and finally to guide your listener.' },
+      { q: 'Named the data or technology you used?', keys: ['python', 'data', 'model', 'sensor', 'arduino', 'code', 'ai', 'pandas', 'chart', 'circuit', 'machine learning'], tip: 'Say which tools you used and why you chose them.' },
+      { q: 'Explained how a real person would use it?', keys: ['user', 'button', 'screen', 'easy', 'tested', 'feedback', 'phone', 'simple', 'click', 'people'], tip: 'Describe what the user sees and does. Say how you tested it with real people (UX).' },
+      { q: 'Ended with what you learned and your next step?', keys: ['learned', 'learn', 'next', 'improve', 'will', 'future', 'mistake', 'better', 'plan'], tip: 'Finish with: "I learned ___. Next I will ___."' } ] },
+    { name: 'Explain a Python idea', ask: 'Explain one Python idea, such as loops or functions, to a classmate who has never coded.', crit: [
+      { q: 'Defined the idea in simple words?', keys: ['is a', 'means', 'used to', 'called', 'allows', 'lets you', 'simple'], tip: 'Say it in one sentence a younger student would understand.' },
+      { q: 'Gave a real-life example?', keys: ['example', 'for instance', 'imagine', 'such as', 'real', 'everyday', 'like a'], tip: 'Compare it to something from daily life, like a timetable or a recipe.' },
+      { q: 'Showed the code or the steps?', keys: ['code', 'print', 'variable', 'list', 'function', 'loop', 'run', 'type', 'write'], tip: 'Read out one short line of code and say what it does.' },
+      { q: 'Mentioned a common mistake?', keys: ['mistake', 'error', 'wrong', 'forget', 'bug', 'careful', 'indent', 'typo', 'fix'], tip: 'Warn about one mistake beginners make, and how to fix it.' },
+      { q: 'Checked understanding with a question or challenge?', keys: ['question', 'try', 'your turn', 'challenge', 'can you', 'what do you think', 'exercise', 'practice'], tip: 'End with a small challenge: "Now you try ___."' } ] },
+    { name: 'Present a chart', ask: 'Present one chart from your data. Say what it shows and what should be done.', crit: [
+      { q: 'Stated the headline in one sentence?', keys: ['shows', 'headline', 'main', 'overall', 'most', 'highest', 'lowest', 'increase', 'decrease', 'trend'], tip: 'Start with the message: "This chart shows that ___."' },
+      { q: 'Used numbers from the data?', keys: ['#num', 'percent', 'average', 'total', 'out of'], tip: 'Say two or three real numbers from the chart.' },
+      { q: 'Explained why it matters?', keys: ['matters', 'important', 'because', 'means', 'impact', 'so', 'therefore'], tip: 'Tell the listener why they should care.' },
+      { q: 'Mentioned a limit of the data?', keys: ['but', 'however', 'limit', 'small', 'sample', 'only', 'missing', 'not sure', 'maybe'], tip: 'Be honest: say what the data cannot tell us.' },
+      { q: 'Suggested an action?', keys: ['should', 'recommend', 'next', 'action', 'plan', 'suggest', 'we can', 'try'], tip: 'End with one clear action people can take.' } ] }
+  ];
+  const SAMPLE = 'My project is a smart plant monitor. The problem is that many students forget to water plants because they are busy. First, a soil sensor reads the moisture. Then an Arduino sends the data to a Python program. Next, the screen shows a simple green or red button so anyone can understand it in seconds. I tested it with three classmates and they gave feedback, so I made the text bigger. I learned that users need clear feedback. Next I will improve it for phones and add a chart of the data.';
+  const S = { sc: 0, q: 0, sec: 0, rec: false, manual: {}, g: null }, tx = $('#tx'), cur = () => SC[S.sc];
+  let timer = null, sr = null, base = '';
+
+  /* ---- grading: counts keywords, length, pace and filler words. No AI model, runs in your browser. ---- */
+  const words = t => (t.trim().match(/\b[\w'’-]+\b/g) || []).length;
+  const re = k => new RegExp('\\b' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+') + (k.length > 3 ? '' : '\\b'), 'i');
+  function grade(t) {
+    const w = words(t), nums = (t.match(/\d+/g) || []).length;
+    const per = cur().crit.map(c => {
+      let hits = 0; const found = [];
+      c.keys.forEach(k => { if (k === '#num') { if (nums) { hits += Math.min(3, nums); found.push('numbers') } } else if (re(k).test(t)) { hits++; found.push(k) } });
+      let sc = w < 5 ? null : Math.min(5, 1 + hits); if (sc && w < 20) sc = Math.min(sc, 3);
+      return { sc, found };
+    });
+    const fill = (t.match(/\b(um|uh|erm|you know|basically|kind of|sort of)\b/gi) || []).length;
+    return { w, per, fill, wpm: S.sec >= 10 ? Math.round(w / (S.sec / 60)) : null };
+  }
+  const mmss = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  const val = i => S.manual[i] ?? S.g.per[i].sc;
+
+  function render() {
+    S.g = grade(tx.value); const c = cur().crit[S.q], p = S.g.per[S.q], last = cur().crit.length - 1;
+    const fin = cur().crit.map((_, i) => val(i)).filter(v => v != null);
+    $('#overall').textContent = fin.length ? (fin.reduce((a, b) => a + b, 0) / fin.length).toFixed(1).replace('.0', '') : '–';
+    $('#ask').textContent = cur().ask; $('#qno').textContent = `Question ${S.q + 1} of ${last + 1}`; $('#qtext').textContent = `${S.q + 1}. ${c.q}`;
+    $('#qs').textContent = val(S.q) != null ? val(S.q) + '/5' : '–/5';
+    $('#who').textContent = S.manual[S.q] != null ? `You set this${p.sc != null ? ` (coach suggested ${p.sc})` : ''}` : p.sc != null ? 'Coach suggestion. Change it if you disagree.' : 'Record or type an answer to get a suggestion.';
+    $('#tip').textContent = c.tip;
+    const lines = [];
+    if (p.sc == null) lines.push('<span class="t">Waiting for your answer…</span>');
+    else { if (p.found.length) lines.push(`<span class="g">✓ You mentioned: ${p.found.slice(0, 5).join(', ')}</span>`); else lines.push('<span class="t">→ I did not hear this part yet.</span>');
+      if (p.sc < 5) lines.push(`<span class="t">→ Try adding words like: ${c.keys.filter(k => k !== '#num' && !p.found.includes(k)).slice(0, 3).join(', ') || 'a real number'}</span>`) }
+    $('#aibox').innerHTML = lines.join('');
+    const pace = S.g.wpm == null ? '–' : S.g.wpm + ' wpm' + (S.g.wpm < 90 ? ' (a bit slow)' : S.g.wpm > 170 ? ' (a bit fast)' : ' (good)');
+    $('#chips').innerHTML = `<span><b>${S.g.w}</b> words</span><span>Pace <b>${pace}</b></span><span>Filler words <b>${S.g.fill}</b></span>`;
+    $('#back').disabled = S.q === 0; $('#next').textContent = S.q === last ? 'Finish ✓' : 'Next ›';
+    $('#clock').textContent = mmss(S.sec); $('#rec').textContent = S.rec ? 'Stop recording' : (S.sec ? 'Continue recording' : 'Start recording');
+    $('#app').classList.toggle('recording', S.rec);
+  }
+
+  /* ---- recording: timer + browser speech-to-text (Chrome/Edge) ---- */
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  $('#note').textContent = SR ? 'Voice typing uses your browser’s speech feature. In Chrome the audio is processed by Google. This page stores nothing online.' : 'Voice typing is not supported in this browser. Type your answer in the box (Chrome or Edge can listen to you).';
+  function start() {
+    if (S.rec) return; S.rec = true; base = tx.value.trim() ? tx.value.trim() + ' ' : '';
+    timer = setInterval(() => { S.sec++; if (S.sec >= MAX) stop(); render() }, 1000);
+    if (SR) { sr = new SR(); sr.lang = 'en-IN'; sr.continuous = true; sr.interimResults = true;
+      sr.onresult = e => { let inter = ''; for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) base += t.trim() + ' '; else inter += t } tx.value = (base + inter).trim(); render() };
+      sr.onend = () => { if (S.rec) try { sr.start() } catch (e) {} }; sr.onerror = ev => { if (ev.error === 'not-allowed') { $('#note').textContent = 'Microphone is blocked. Allow it in the browser, or type your answer.'; stop() } };
+      try { sr.start() } catch (e) {} }
+    render();
+  }
+  function stop() { S.rec = false; clearInterval(timer); if (sr) { try { sr.stop() } catch (e) {} } render() }
+  $('#rec').onclick = () => S.rec ? stop() : start();
+  $('#restart').onclick = () => { stop(); S.sec = 0; S.q = 0; S.manual = {}; tx.value = ''; render() };
+  tx.addEventListener('input', render);
+  $('#sample').onclick = () => { tx.value = SAMPLE; if (!S.sec) S.sec = 40; render() };
+  $('#listen').onclick = () => { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(cur().ask); u.lang = 'en-IN'; speechSynthesis.speak(u) };
+
+  /* ---- scoring controls and navigation ---- */
+  const bump = d => { const v = val(S.q) ?? 3; S.manual[S.q] = Math.max(1, Math.min(5, v + d)); render() };
+  $('#minus').onclick = () => bump(-1); $('#plus').onclick = () => bump(1);
+  $('#back').onclick = () => { if (S.q) { S.q--; render() } };
+  $('#next').onclick = () => { if (S.q < cur().crit.length - 1) { S.q++; render() } else finish() };
+  const sel = $('#scn'); SC.forEach((s, i) => sel.add(new Option(s.name, i)));
+  sel.onchange = () => { S.sc = +sel.value; S.q = 0; S.manual = {}; render() };
+
+  /* ---- dialogs ---- */
+  const dlg = $('#dlg'), open = html => { $('#dlgBody').innerHTML = html; dlg.showModal() };
+  const hist = () => { try { return JSON.parse(localStorage.getItem('aitrainer_hist')) || [] } catch (e) { return [] } };
+  function summary() {
+    const c = cur().crit, v = c.map((_, i) => val(i)), f = v.filter(x => x != null), o = f.length ? f.reduce((a, b) => a + b, 0) / f.length : null;
+    let low = -1; v.forEach((x, i) => { if (x != null && (low < 0 || x < v[low])) low = i });
+    return { v, o, low, text: `AI Trainer session: ${cur().name}\nOverall: ${o == null ? '–' : o.toFixed(1)}/5\n` + c.map((q, i) => `${i + 1}. ${q.q} ${v[i] ?? '–'}/5`).join('\n') + (low >= 0 ? `\nFocus next: ${c[low].tip}` : '') };
+  }
+  function finish() {
+    stop(); const r = summary(), c = cur().crit;
+    if (r.o != null) { const h = hist(); h.push({ d: new Date().toISOString().slice(0, 10), s: cur().name, o: +r.o.toFixed(1) }); localStorage.setItem('aitrainer_hist', JSON.stringify(h.slice(-10))) }
+    open(`<h2>Session complete</h2><div class="big">${r.o == null ? '–' : r.o.toFixed(1).replace('.0', '')}<span style="font-size:20px;color:var(--mut)">/5</span></div>${c.map((q, i) => `<div class="rowsc"><span>${i + 1}. ${q.q}</span><b>${r.v[i] ?? '–'}/5</b></div>`).join('')}${r.low >= 0 ? `<p><b>Focus next:</b> ${c[r.low].tip}</p>` : '<p>Record or type an answer to get a score.</p>'}<div class="row"><button class="pill" id="copy">Copy summary</button><button class="pill pri" data-close id="again">Practise again</button></div>`);
+    $('#copy').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(r.text); $('#copy').textContent = 'Copied ✓' };
+    $('#again').addEventListener('click', () => $('#restart').click());
+  }
+  window.__demo = () => { tx.value = SAMPLE; S.sec = 40; render() };
+
+  /* ================= trainer service: notes, sessions, library, backup ================= */
+  const OWNER = { email: 'rizwanrka826@gmail.com' };
+  const $$ = q => [...document.querySelectorAll(q)];
+  const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const LS = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v } catch (e) { return d } };
+  const setLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) { alert('Browser storage is full. Download a backup and delete old items.') } };
+  const dom = u => { try { return new URL(u).hostname.replace('www.', '') } catch (e) { return u } };
+  const normUrl = u => { u = (u || '').trim(); return !u ? '' : /^https?:\/\//i.test(u) ? u : 'https://' + u };
+  const linkify = t => esc(t).replace(/(https?:\/\/[^\s]+)/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer">${dom(u.replace(/&amp;/g, '&'))}</a>`);
+  const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10) };
+  const download = (name, text, type) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000) };
+  const shrink = (file, max = 1000) => new Promise((res, rej) => { const im = new Image(), u = URL.createObjectURL(file); im.onload = () => { const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', .75)) }; im.onerror = rej; im.src = u });
+
+  /* ---- router: one page, four views ---- */
+  const VIEWS = { practice: 'Practice', notes: 'My notes', sessions: 'Session notes', library: 'Library' };
+  let view = 'practice';
+  function show(v) {
+    view = v; Object.keys(VIEWS).forEach(k => $('#v-' + k).hidden = k !== v);
+    markRail();
+    $('#vlabel').textContent = 'STEM → AI · ' + VIEWS[v]; $('#scnWrap').hidden = v !== 'practice';
+    if (v === 'practice') render(); if (v === 'notes') nRender(); if (v === 'sessions') sRender(); if (v === 'library') lRender();
+    try { history.replaceState(null, '', '#' + v) } catch (e) {} window.scrollTo(0, 0);
+  }
+  function markRail(dlgName) { $$('.rail button').forEach(b => { const on = dlgName ? b.dataset.dlg === dlgName : b.dataset.view === view; b.classList.toggle('on', on); on ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current') }) }
+  $('.rail').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.view) show(b.dataset.view); else if (b.dataset.dlg === 'progress') showProgress(); else if (b.dataset.dlg === 'help') showHelp() });
+  document.addEventListener('click', e => { const d = e.target.closest('dialog'); if (e.target.closest('[data-close]') && d) d.close(); else if (e.target.tagName === 'DIALOG') e.target.close() });
+  $$('dialog').forEach(d => d.addEventListener('close', () => markRail()));
+  $('#book').href = 'mailto:' + OWNER.email + '?subject=' + encodeURIComponent('Book a training session') + '&body=' + encodeURIComponent('Name:\nSchool / organisation:\nCity:\nClass or group size:\nTopic (Python, data, AI, UI to UX, robotics):\nPreferred dates:\n');
+
+  /* ---- dialogs: scoring guide, progress, help + backup ---- */
+  function showRubric() { open(`<h2>Scoring guide</h2><p class="hint">${esc(cur().name)}: the coach looks for these things. Score 1 (not yet) to 5 (very clear).</p><ol>${cur().crit.map(c => `<li><b>${esc(c.q)}</b><br><span class="hint">${esc(c.tip)}</span></li>`).join('')}</ol><div class="row"><button class="pill pri" data-close>Close</button></div>`) }
+  $('#rubricLink').onclick = showRubric;
+  function showProgress() { markRail('progress'); const h = hist().slice().reverse(); open(`<h2>My practice progress</h2>${h.length ? h.map(x => `<div class="rowsc"><span>${esc(x.d)} · ${esc(x.s)}</span><b>${esc(x.o)}/5</b></div>`).join('') : '<p class="hint">No finished practice sessions yet. Finish a practice to see your scores here.</p>'}<p class="hint">Saved only in this browser.</p><div class="row"><button class="pill pri" data-close>Close</button></div>`) }
+  function showHelp() {
+    markRail('help'); open(`<h2>How it works</h2><ol><li><b>Practice:</b> record or type an answer, get a score and tips.</li><li><b>Notes:</b> save ideas, lesson points, links and photos.</li><li><b>Sessions:</b> write a short note after each training session.</li><li><b>Library:</b> videos, wiki, blogs, courses and tools in one place.</li></ol><p class="hint">The coach is a simple rule-based helper. It counts key words, length, pace and filler words. It is not an AI model, and it cannot judge if an idea is correct.</p><h2 style="font-size:18px">Backup</h2><p class="hint">Everything is saved only in this browser. Download a backup now and then, or to move to another device.</p><div class="row"><button class="pill" id="bkDl">⬇ Download backup</button><label class="pill">Restore backup<input type="file" hidden id="bkUp" accept="application/json"></label></div><div class="row" style="justify-content:flex-end"><button class="pill pri" data-close>Got it</button></div>`);
+    $('#bkDl').onclick = exportAll; $('#bkUp').onchange = importAll;
+  }
+  $('#bHelp2').onclick = showHelp;
+  async function exportAll() { download(`ai-trainer-backup-${today()}.json`, JSON.stringify({ v: 2, when: new Date().toISOString(), notes: await dbAll(), sessions: LS('tr_sessions', []), links: LS('tr_links', []), fav: LS('tr_fav', []), practice: LS('aitrainer_hist', []) }), 'application/json') }
+  async function importAll(e) {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const d = JSON.parse(await f.text()); if (!d || d.v !== 2) throw new Error('Not an AI Trainer backup');
+      const merge = (k, arr, key) => { const c = LS(k, []), seen = new Set(c.map(key)); setLS(k, [...c, ...(arr || []).filter(x => !seen.has(key(x)))]) };
+      for (const n of d.notes || []) await dbPut(n);
+      merge('tr_sessions', d.sessions, x => x.id); merge('tr_links', d.links, x => x.u); merge('aitrainer_hist', d.practice, x => x.d + x.s + x.o);
+      setLS('tr_fav', [...new Set([...LS('tr_fav', []), ...(d.fav || [])])]);
+      $('#dlgBody').innerHTML = '<h2>Backup restored ✓</h2><p>Your notes, sessions and links were added.</p><div class="row"><button class="pill pri" data-close>Close</button></div>'; show(view);
+    } catch (err) { $('#dlgBody').innerHTML = `<h2>Could not restore</h2><p>${esc(err.message)}</p><div class="row"><button class="pill pri" data-close>Close</button></div>` }
+  }
+
+  /* ---- MY NOTES (text, image, link). Stored in IndexedDB so photos fit. ---- */
+  const NK = { idea: ['💡', 'Idea', ''], lesson: ['📚', 'Lesson point', 'Key point:\nExample:\nHow I will teach it:\n'], question: ['❓', 'Question', ''], link: ['🔗', 'Link', ''], reflect: ['🪞', 'Reflection', 'What went well:\nWhat to change:\n'] };
+  const N = { list: [], kind: '', q: '', tag: '', ed: null, mem: null };
+  const idb = () => new Promise((res, rej) => { if (!window.indexedDB) return rej(new Error('no indexedDB')); const r = indexedDB.open('ai_trainer', 1); r.onupgradeneeded = () => r.result.createObjectStore('notes', { keyPath: 'id' }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error) });
+  const tx2 = async (mode, fn) => { const db = await idb(); return new Promise((res, rej) => { const t = db.transaction('notes', mode), r = fn(t.objectStore('notes')); t.oncomplete = () => res(r && r.result); t.onerror = () => rej(t.error) }) };
+  const dbAll = async () => { try { return (await tx2('readonly', st => st.getAll())) || [] } catch (e) { return N.mem = N.mem || [] } };
+  const dbPut = async n => { try { await tx2('readwrite', st => st.put(n)) } catch (e) { N.mem = N.mem || []; const i = N.mem.findIndex(x => x.id === n.id); i < 0 ? N.mem.push(n) : N.mem[i] = n } };
+  const dbDel = async id => { try { await tx2('readwrite', st => st.delete(id)) } catch (e) { N.mem = (N.mem || []).filter(x => x.id !== id) } };
+  const ntags = n => [...new Set([...(n.tags || '').split(',').map(t => t.trim().replace(/^#/, '').toLowerCase()).filter(Boolean), ...((n.body || '').match(/#\w+/g) || []).map(t => t.slice(1).toLowerCase())])];
+  const nBlank = kind => ({ id: uid(), kind, title: '', body: NK[kind][2], link: '', tags: '', img: '', pin: false, upd: new Date().toISOString() });
+  async function nRender() {
+    N.list = (await dbAll()).sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || (b.upd || '').localeCompare(a.upd || ''));
+    $('#nKinds').innerHTML = Object.entries(NK).map(([k, v]) => `<button class="chip ${N.kind === k ? 'on' : ''}" data-k="${k}">${v[0]} ${v[1]} <small>${N.list.filter(n => n.kind === k).length}</small></button>`).join('');
+    const tg = {}; N.list.forEach(n => ntags(n).forEach(t => tg[t] = (tg[t] || 0) + 1));
+    $('#nTags').innerHTML = Object.entries(tg).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([t, c]) => `<button class="chip sm ${N.tag === t ? 'on' : ''}" data-t="${esc(t)}">#${esc(t)} ${c}</button>`).join('');
+    const q = N.q.toLowerCase(), l = N.list.filter(n => (!N.kind || n.kind === N.kind) && (!N.tag || ntags(n).includes(N.tag)) && JSON.stringify([n.title, n.body, n.link, n.tags]).toLowerCase().includes(q));
+    $('#nList').innerHTML = l.length ? l.map(n => `<article class="note ${n.pin ? 'pin' : ''}" data-id="${n.id}" tabindex="0">${n.img ? `<img src="${n.img}" alt="" data-zoom>` : ''}<div class="nh"><span>${NK[n.kind][0]}</span><b>${esc(n.title || 'Untitled')}</b>${n.pin ? '<span>📌</span>' : ''}</div>${n.body ? `<p>${linkify(n.body.slice(0, 260))}</p>` : ''}${n.link ? `<a class="lk" href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(dom(n.link))}</a>` : ''}<div class="tg">${ntags(n).map(t => `<em>#${esc(t)}</em>`).join('')}</div><small>${new Date(n.upd).toLocaleDateString()}</small></article>`).join('')
+      : `<div class="empty card" style="column-span:all"><b>${N.list.length ? 'No notes match' : 'Your notebook is empty'}</b>Type a quick note above, or paste a link. Use #tags to find things later.</div>`;
+  }
+  $('#nKinds').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { N.kind = N.kind === b.dataset.k ? '' : b.dataset.k; nRender() } });
+  $('#nTags').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { N.tag = N.tag === b.dataset.t ? '' : b.dataset.t; nRender() } });
+  $('#nSearch').addEventListener('input', e => { N.q = e.target.value; nRender() });
+  $('#nQuick').addEventListener('submit', async e => { e.preventDefault(); const t = $('#nQ').value.trim(); if (!t) return; const isUrl = /^https?:\/\/\S+$/i.test(t);
+    await dbPut(Object.assign(nBlank(isUrl ? 'link' : 'idea'), isUrl ? { title: dom(t), link: t } : { title: t.slice(0, 60), body: t })); $('#nQ').value = ''; nRender() });
+  $('#nNew').onclick = () => nEdit(nBlank('idea'));
+  $('#nList').addEventListener('click', e => { if (e.target.closest('a[href]')) return; const im = e.target.closest('[data-zoom]'), a = e.target.closest('.note'); if (!a) return; const n = N.list.find(x => x.id === a.dataset.id); if (im) open(`<img src="${n.img}" alt="" style="max-width:100%;border-radius:12px"><div class="row"><button class="pill pri" data-close>Close</button></div>`); else nEdit(n) });
+  $('#nList').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('note')) nEdit(N.list.find(x => x.id === e.target.dataset.id)) });
+  const nCol = () => Object.assign(N.ed, { title: $('#neT').value.trim(), body: $('#neB').value, link: normUrl($('#neL').value), tags: $('#neG').value });
+  function nEdit(n) {
+    N.ed = Object.assign({}, n); const exists = N.list.some(x => x.id === n.id);
+    $('#nedBody').innerHTML = `<h2>${exists ? 'Edit note' : 'New note'}</h2><div class="chipbar">${Object.entries(NK).map(([k, v]) => `<button type="button" class="chip sm ${n.kind === k ? 'on' : ''}" data-ek="${k}">${v[0]} ${v[1]}</button>`).join('')}</div>
+      <input class="in" id="neT" placeholder="Title" value="${esc(n.title)}" aria-label="Title"><textarea class="in" id="neB" rows="7" placeholder="Write here. Use #tags" aria-label="Note">${esc(n.body)}</textarea>
+      <input class="in" id="neL" placeholder="Link (https://...)" value="${esc(n.link)}" aria-label="Link"><input class="in" id="neG" placeholder="Tags: python, class8" value="${esc(n.tags)}" aria-label="Tags"><div id="neP"></div>
+      <div class="row"><label class="pill">🖼 Add image<input hidden type="file" accept="image/*" data-nimg></label><label class="pill">📷 Camera<input hidden type="file" accept="image/*" capture="environment" data-nimg></label><button type="button" class="pill" id="neN">${n.pin ? '📌 Pinned' : 'Pin'}</button></div>
+      <div class="row" style="justify-content:space-between"><div class="row"><button class="pill pri" id="neS">Save note</button><button class="pill" data-close>Cancel</button></div>${exists ? '<button class="pill" id="neD">🗑 Delete</button>' : ''}</div>`;
+    nPrev(); $('#ned').showModal();
+  }
+  const nPrev = () => { $('#neP').innerHTML = N.ed.img ? `<img src="${N.ed.img}" alt="" style="max-width:100%;max-height:200px;border-radius:10px;display:block;margin-bottom:8px"><button type="button" class="pill" id="neR">Remove image</button>` : ''; const r = $('#neR'); if (r) r.onclick = () => { N.ed.img = ''; nPrev() } };
+  $('#ned').addEventListener('click', async e => {
+    const k = e.target.closest('[data-ek]'); if (k) { const o = nCol(); if (!o.body.trim() || o.body === NK[o.kind][2]) o.body = NK[k.dataset.ek][2]; o.kind = k.dataset.ek; nEdit(o); return }
+    if (e.target.id === 'neN') { nCol(); N.ed.pin = !N.ed.pin; e.target.textContent = N.ed.pin ? '📌 Pinned' : 'Pin' }
+    if (e.target.id === 'neS') { nCol(); N.ed.upd = new Date().toISOString(); await dbPut(N.ed); $('#ned').close(); nRender() }
+    if (e.target.id === 'neD' && confirm('Delete this note?')) { await dbDel(N.ed.id); $('#ned').close(); nRender() }
+  });
+  $('#ned').addEventListener('change', async e => { if (e.target.matches('[data-nimg]') && e.target.files[0]) { nCol(); N.ed.img = await shrink(e.target.files[0]); nPrev() } });
+  $('#nExport').onclick = () => download('my-notes.md', N.list.map(n => `## ${NK[n.kind][0]} ${n.title || 'Untitled'}\n*${NK[n.kind][1]} · ${ntags(n).map(t => '#' + t).join(' ')} · ${(n.upd || '').slice(0, 10)}*\n\n${n.body}\n${n.link ? `\n[${dom(n.link)}](${n.link})\n` : ''}`).join('\n---\n\n') || '(no notes)', 'text/markdown');
+
+  /* ---- TRAINING SESSION NOTES ---- */
+  const TOPICS = ['Python basics', 'Data with pandas', 'Charts and statistics', 'Machine learning', 'AI and prompts', 'UI to UX', 'Robotics and Arduino', 'Demo day practice'];
+  const PLAN = 'Hook (5 min):\nConcept (10 min):\nDemo (10 min):\nPractice (15 min):\nQuiz (5 min):\n';
+  const sGet = () => LS('tr_sessions', []);
+  const pct = x => x.enrolled > 0 ? Math.round(x.present / x.enrolled * 100) : 0;
+  const sText = x => `${x.date} · ${x.group} · ${x.topic}: ${x.present}/${x.enrolled} students, ${x.dur} min.${x.worked ? '\nWorked: ' + x.worked : ''}${x.improve ? '\nImprove: ' + x.improve : ''}${x.follow ? '\nNext: ' + x.follow : ''}`;
+  function sRender() {
+    const l = sGet().sort((a, b) => b.date.localeCompare(a.date)), stu = l.reduce((a, x) => a + x.present, 0), hrs = l.reduce((a, x) => a + x.dur, 0) / 60, avg = l.length ? Math.round(l.reduce((a, x) => a + pct(x), 0) / l.length) : 0;
+    $('#sStats').innerHTML = [[l.length, 'sessions'], [stu, 'students taught (attendance total)'], [hrs.toFixed(1).replace('.0', ''), 'hours'], [avg + '%', 'average attendance']].map(([v, t]) => `<div class="stat"><b>${v}</b><small>${t}</small></div>`).join('');
+    $('#sList').innerHTML = l.length ? l.map(x => `<article class="card" data-id="${x.id}"><div class="sh"><div><b>${esc(x.topic)}</b><br><small>${esc(x.date)} · ${esc(x.group)}</small></div><div class="tags"><span><b>${x.present}/${x.enrolled}</b> present (${pct(x)}%)</span><span><b>${x.dur}</b> min</span></div></div>
+      <details><summary>Show notes</summary><dl>${[['What we did', x.did], ['What worked well', x.worked], ['What to improve', x.improve], ['Follow-up for next session', x.follow]].filter(r => r[1] && r[1].trim()).map(r => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('') || '<dd>No details written.</dd>'}${x.link ? `<div><dt>Link</dt><dd><a class="lk" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer">${esc(dom(x.link))}</a></dd></div>` : ''}</dl></details>
+      <div class="row"><button class="mini" data-a="edit">Edit</button><button class="mini" data-a="copy">Copy summary</button><button class="mini" data-a="del">Delete</button></div></article>`).join('')
+      : '<div class="empty card"><b>No sessions yet</b>After your next class, press + New session note and write what happened in two minutes.</div>';
+  }
+  $('#sList').addEventListener('click', e => { const b = e.target.closest('[data-a]'), c = e.target.closest('[data-id]'); if (!b || !c) return; const x = sGet().find(i => i.id === c.dataset.id);
+    if (b.dataset.a === 'edit') sEdit(x); if (b.dataset.a === 'copy') { navigator.clipboard && navigator.clipboard.writeText(sText(x)); b.textContent = 'Copied ✓' }
+    if (b.dataset.a === 'del' && confirm('Delete this session note?')) { setLS('tr_sessions', sGet().filter(i => i.id !== x.id)); sRender() } });
+  $('#sNew').onclick = () => sEdit(null);
+  function sEdit(x) {
+    const v = x || { id: '', date: today(), group: '', topic: '', dur: 60, present: '', enrolled: '', did: PLAN, worked: '', improve: '', follow: '', link: '' };
+    $('#sedBody').innerHTML = `<h2>${x ? 'Edit session note' : 'New session note'}</h2><p class="warn">Do not write student names, phone numbers or photos of faces without permission. Use counts and short notes.</p>
+      <form id="sF" class="fgrid"><label>Date<input class="in" type="date" name="date" required value="${esc(v.date)}"></label><label>Group or class<input class="in" name="group" required placeholder="e.g. Class 8 A" value="${esc(v.group)}"></label>
+      <label>Topic<input class="in" name="topic" required list="topics" value="${esc(v.topic)}"></label><datalist id="topics">${TOPICS.map(t => `<option value="${t}">`).join('')}</datalist><label>Duration (minutes)<input class="in" type="number" name="dur" min="5" max="480" required value="${esc(v.dur)}"></label>
+      <label>Students present<input class="in" type="number" name="present" min="0" required value="${esc(v.present)}"></label><label>Students enrolled<input class="in" type="number" name="enrolled" min="1" required value="${esc(v.enrolled)}"></label>
+      <label class="full">What we did<textarea class="in" name="did" rows="5">${esc(v.did)}</textarea></label><label class="full">What worked well<textarea class="in" name="worked" rows="2">${esc(v.worked)}</textarea></label>
+      <label class="full">What to improve<textarea class="in" name="improve" rows="2">${esc(v.improve)}</textarea></label><label class="full">Follow-up for next session<textarea class="in" name="follow" rows="2">${esc(v.follow)}</textarea></label>
+      <label class="full">Link to slides, photos or video (optional)<input class="in" name="link" placeholder="https://..." value="${esc(v.link)}"></label><p class="warn full" id="sErr" hidden></p>
+      <div class="row full" style="justify-content:flex-end"><button type="button" class="pill" data-close>Cancel</button><button class="pill pri">Save session</button></div></form>`;
+    $('#sF').addEventListener('submit', e => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); d.dur = +d.dur; d.present = +d.present; d.enrolled = +d.enrolled; d.link = normUrl(d.link);
+      if (d.present > d.enrolled) { const m = $('#sErr'); m.textContent = 'Students present cannot be more than students enrolled.'; m.hidden = false; return }
+      const all = sGet(); if (x) { const i = all.findIndex(i => i.id === x.id); all[i] = Object.assign({ id: x.id }, d) } else all.push(Object.assign({ id: uid() }, d)); setLS('tr_sessions', all); $('#sed').close(); sRender() });
+    $('#sed').showModal();
+  }
+  $('#sExport').onclick = () => { const q = t => '"' + String(t ?? '').replace(/"/g, '""') + '"'; download('training-sessions.csv', ['date,group,topic,duration_min,present,enrolled,what_we_did,what_worked,to_improve,follow_up,link', ...sGet().map(x => [x.date, x.group, x.topic, x.dur, x.present, x.enrolled, x.did, x.worked, x.improve, x.follow, x.link].map(q).join(','))].join('\n'), 'text/csv') };
+
+  /* ---- LIBRARY: links for trainer and students. Edit this list to add your own. [category, title, url, short note] ---- */
+  const LC = { video: ['🎬', 'Videos'], wiki: ['📖', 'Wiki'], blog: ['✍️', 'Blogs'], course: ['🎓', 'Courses'], docs: ['📘', 'Docs'], tool: ['🛠️', 'Tools'], data: ['📊', 'Datasets'], teach: ['🏫', 'Teaching & India'], safe: ['🛡️', 'AI safety'], mine: ['⭐', 'My links'] };
+  const LIB = [
+    ['video', '3Blue1Brown', 'https://www.youtube.com/@3blue1brown', 'Beautiful visual maths and neural networks.'], ['video', 'StatQuest', 'https://www.youtube.com/@statquest', 'Statistics and machine learning, clearly explained.'], ['video', 'CS50', 'https://www.youtube.com/@cs50', 'Harvard’s introduction to computer science.'],
+    ['video', 'freeCodeCamp', 'https://www.youtube.com/@freecodecamp', 'Long, free coding courses.'], ['video', 'Andrej Karpathy', 'https://www.youtube.com/@AndrejKarpathy', 'Neural networks and language models from scratch.'], ['video', 'IBM Technology', 'https://www.youtube.com/@IBMTechnology', 'Short explainers on AI and cloud.'],
+    ['video', 'Hugging Face', 'https://www.youtube.com/@HuggingFace', 'Talks and tutorials on open AI models.'], ['video', 'Khan Academy', 'https://www.youtube.com/@khanacademy', 'School maths and science lessons.'], ['video', 'Corey Schafer', 'https://www.youtube.com/@coreyms', 'Clear Python tutorials.'],
+    ['wiki', 'Artificial intelligence', 'https://en.wikipedia.org/wiki/Artificial_intelligence', 'Overview, history and key ideas.'], ['wiki', 'Machine learning', 'https://en.wikipedia.org/wiki/Machine_learning', 'What it is and the main methods.'], ['wiki', 'Large language model', 'https://en.wikipedia.org/wiki/Large_language_model', 'How text AI models work, in outline.'],
+    ['wiki', 'Python (programming language)', 'https://en.wikipedia.org/wiki/Python_(programming_language)', 'History and features of Python.'], ['wiki', 'User experience', 'https://en.wikipedia.org/wiki/User_experience', 'What UX means and how it is studied.'], ['wiki', 'Design thinking', 'https://en.wikipedia.org/wiki/Design_thinking', 'A step-by-step way to solve problems for people.'],
+    ['wiki', 'Project-based learning', 'https://en.wikipedia.org/wiki/Project-based_learning', 'The teaching method behind this programme.'], ['wiki', 'STEM education', 'https://en.wikipedia.org/wiki/Science,_technology,_engineering,_and_mathematics', 'Science, technology, engineering and maths education.'],
+    ['blog', 'Hugging Face blog', 'https://huggingface.co/blog', 'News and guides on open-source AI.'], ['blog', 'Google AI', 'https://blog.google/technology/ai/', 'Announcements and explainers from Google.'], ['blog', 'IBM Think', 'https://www.ibm.com/think', 'Articles on AI and technology.'],
+    ['blog', 'Anthropic news', 'https://www.anthropic.com/news', 'Updates and research from Anthropic.'], ['blog', 'Nielsen Norman Group', 'https://www.nngroup.com/articles/', 'Trusted articles on UX and usability.'], ['blog', 'Smashing Magazine', 'https://www.smashingmagazine.com', 'Web design and UI articles.'], ['blog', 'Towards Data Science', 'https://towardsdatascience.com', 'Data science articles from the community.'],
+    ['course', 'Kaggle Learn', 'https://www.kaggle.com/learn', 'Short free lessons: Python, pandas, ML.'], ['course', 'Hugging Face Learn', 'https://huggingface.co/learn', 'Free courses on LLMs and ML.'], ['course', 'IBM SkillsBuild', 'https://skillsbuild.org', 'Free AI and tech courses with badges.'],
+    ['course', 'freeCodeCamp Learn', 'https://www.freecodecamp.org/learn', 'Hands-on coding curriculum.'], ['course', 'CS50x', 'https://cs50.harvard.edu/x/', 'Free Harvard course for beginners.'], ['course', 'Google ML Crash Course', 'https://developers.google.com/machine-learning/crash-course', 'Practical machine learning basics.'],
+    ['course', 'Elements of AI', 'https://www.elementsofai.com', 'A friendly introduction to AI for everyone.'], ['course', 'Khan Academy', 'https://www.khanacademy.org', 'Free lessons from school to college.'],
+    ['docs', 'Python tutorial', 'https://docs.python.org/3/tutorial/', 'The official Python tutorial.'], ['docs', 'pandas', 'https://pandas.pydata.org/docs/', 'Official pandas documentation.'], ['docs', 'NumPy', 'https://numpy.org/doc/', 'Official NumPy documentation.'], ['docs', 'Matplotlib', 'https://matplotlib.org/stable/', 'Charts in Python.'],
+    ['docs', 'scikit-learn', 'https://scikit-learn.org/stable/', 'Machine learning in Python.'], ['docs', 'MDN Web Docs', 'https://developer.mozilla.org', 'HTML, CSS and JavaScript reference.'], ['docs', 'GitHub Pages', 'https://docs.github.com/pages', 'Publish a free website from GitHub.'],
+    ['tool', 'Google Colab', 'https://colab.research.google.com', 'Run Python notebooks in the browser.'], ['tool', 'GitHub', 'https://github.com', 'Store and share code.'], ['tool', 'Kaggle', 'https://www.kaggle.com', 'Datasets, notebooks and competitions.'], ['tool', 'Hugging Face', 'https://huggingface.co', 'Models, datasets and demo Spaces.'],
+    ['tool', 'Teachable Machine', 'https://teachablemachine.withgoogle.com', 'Train a simple AI model without code.'], ['tool', 'Tinkercad', 'https://www.tinkercad.com', 'Design circuits and 3D models online.'], ['tool', 'Wokwi', 'https://wokwi.com', 'Simulate Arduino projects online.'], ['tool', 'Arduino', 'https://www.arduino.cc', 'Boards, code and project ideas.'],
+    ['tool', 'Scratch', 'https://scratch.mit.edu', 'Visual coding for beginners.'], ['tool', 'Figma', 'https://www.figma.com', 'Design screens for UI and UX.'], ['tool', 'Canva', 'https://www.canva.com', 'Slides and posters.'],
+    ['data', 'Kaggle Datasets', 'https://www.kaggle.com/datasets', 'Thousands of open datasets.'], ['data', 'Open Government Data India', 'https://data.gov.in', 'Official Indian open data.'], ['data', 'Hugging Face Datasets', 'https://huggingface.co/datasets', 'Datasets for machine learning.'], ['data', 'UCI ML Repository', 'https://archive.ics.uci.edu', 'Classic datasets for learning.'],
+    ['teach', 'NCERT', 'https://ncert.nic.in', 'Official school textbooks and resources.'], ['teach', 'DIKSHA', 'https://diksha.gov.in', 'National digital learning platform.'], ['teach', 'SWAYAM', 'https://swayam.gov.in', 'Free online courses from Indian institutions.'], ['teach', 'NPTEL', 'https://nptel.ac.in', 'Engineering and science lectures.'],
+    ['teach', 'IndiaAI', 'https://indiaai.gov.in', 'National AI portal of India.'], ['teach', 'Atal Innovation Mission', 'https://aim.gov.in', 'Innovation programmes for schools and startups.'],
+    ['safe', 'People + AI Guidebook', 'https://pair.withgoogle.com/guidebook/', 'Design AI that is fair and clear for people.'], ['safe', 'Common Sense Education', 'https://www.commonsense.org/education', 'Digital citizenship lessons for schools.'] ];
+  const L = { cat: '', q: '', fav: false };
+  const allLinks = () => [...LIB.map(([c, t, u, d]) => ({ c, t, u, d })), ...LS('tr_links', []).map(x => Object.assign({}, x, { mine: 1 }))];
+  function lRender() {
+    const all = allLinks(), fav = new Set(LS('tr_fav', []));
+    $('#lCats').innerHTML = `<button class="chip ${!L.cat && !L.fav ? 'on' : ''}" data-c="">All <small>${all.length}</small></button><button class="chip ${L.fav ? 'on' : ''}" data-fav>★ Favourites <small>${all.filter(x => fav.has(x.u)).length}</small></button>` + Object.entries(LC).filter(([k]) => all.some(x => x.c === k)).map(([k, v]) => `<button class="chip ${L.cat === k ? 'on' : ''}" data-c="${k}">${v[0]} ${v[1]} <small>${all.filter(x => x.c === k).length}</small></button>`).join('');
+    const q = L.q.toLowerCase(), l = all.filter(x => (!L.cat || x.c === L.cat) && (!L.fav || fav.has(x.u)) && (x.t + ' ' + x.d + ' ' + x.u).toLowerCase().includes(q));
+    $('#lList').innerHTML = l.length ? l.map(x => `<article class="lcard"><span class="cat">${(LC[x.c] || LC.mine)[0]} ${(LC[x.c] || LC.mine)[1]}</span><b>${esc(x.t)}</b><p>${esc(x.d || '')}</p><small>${esc(dom(x.u))}</small><div class="acts"><a class="mini go" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">Open ↗</a><button class="mini ${fav.has(x.u) ? 'on' : ''}" data-f="${esc(x.u)}" aria-label="Favourite">${fav.has(x.u) ? '★' : '☆'}</button><button class="mini" data-cp="${esc(x.u)}">Copy</button>${x.mine ? `<button class="mini" data-rm="${esc(x.u)}" aria-label="Remove">✕</button>` : ''}</div></article>`).join('')
+      : '<div class="empty card" style="grid-column:1/-1"><b>No links found</b>Try another word, or add your own link.</div>';
+  }
+  $('#lCats').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if ('fav' in b.dataset) { L.fav = !L.fav; L.cat = '' } else { L.cat = b.dataset.c; L.fav = false } lRender() });
+  $('#lSearch').addEventListener('input', e => { L.q = e.target.value; lRender() });
+  $('#lList').addEventListener('click', e => { const f = e.target.closest('[data-f]'), cp = e.target.closest('[data-cp]'), rm = e.target.closest('[data-rm]');
+    if (f) { const s2 = new Set(LS('tr_fav', [])); s2.has(f.dataset.f) ? s2.delete(f.dataset.f) : s2.add(f.dataset.f); setLS('tr_fav', [...s2]); lRender() }
+    if (cp) { navigator.clipboard && navigator.clipboard.writeText(cp.dataset.cp); cp.textContent = 'Copied ✓' }
+    if (rm && confirm('Remove this link?')) { setLS('tr_links', LS('tr_links', []).filter(x => x.u !== rm.dataset.rm)); lRender() } });
+  $('#lAdd').onclick = () => { open(`<h2>Add my link</h2><form id="lF" class="fgrid"><label class="full">Title<input class="in" name="t" required></label><label class="full">Web address<input class="in" name="u" required placeholder="https://..."></label><label>Group<select class="in" name="c">${Object.entries(LC).map(([k, v]) => `<option value="${k}" ${k === 'mine' ? 'selected' : ''}>${v[1]}</option>`).join('')}</select></label><label>Short note<input class="in" name="d"></label><div class="row full" style="justify-content:flex-end"><button type="button" class="pill" data-close>Cancel</button><button class="pill pri">Save link</button></div></form>`);
+    $('#lF').addEventListener('submit', e => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); d.u = normUrl(d.u); setLS('tr_links', [...LS('tr_links', []), d]); $('#dlg').close(); lRender() }) };
+
+  /* ---- sample data for screenshots and testing only: open index.html#notes and run __seed() in the console ---- */
+  window.__seed = async () => {
+    const c = document.createElement('canvas'); c.width = 600; c.height = 340; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 600, 340); gr.addColorStop(0, '#6b3fd1'); gr.addColorStop(1, '#d9c8fb'); g.fillStyle = gr; g.fillRect(0, 0, 600, 340); g.fillStyle = '#fff'; g.font = '600 34px Inter, sans-serif'; g.fillText('Sample class photo', 150, 180);
+    const ds = [['lesson', 'How to explain loops', 'Key point: a loop repeats steps.\nExample: print the 5 times table.\nHow I will teach it: use a school bell as the example. #python', '', 'python, class8', ''], ['link', 'pandas.pydata.org', '', 'https://pandas.pydata.org/docs/getting_started/index.html', 'data', ''], ['idea', 'Robot demo day', 'Let each group present a robot for 2 minutes with the UX checker. #demoday', '', 'robotics', c.toDataURL('image/jpeg', .7)], ['question', 'Which dataset for Class 9?', 'Try the school attendance data (anonymous).', '', 'data, class9', '']];
+    for (const [kind, title, body, link, tags, img] of ds) await dbPut(Object.assign(nBlank(kind), { title, body, link, tags, img, pin: title === 'Robot demo day' }));
+    setLS('tr_sessions', [{ id: 's1', date: '2026-12-18', group: 'Class 8 A', topic: 'Python basics', dur: 60, present: 28, enrolled: 32, did: PLAN + '\nBuilt a quiz game.', worked: 'The bell example made loops clear.', improve: 'Give more time for practice.', follow: 'Bring a quiz idea next week.', link: '' }, { id: 's2', date: '2026-12-11', group: 'Class 9 B', topic: 'UI to UX', dur: 45, present: 30, enrolled: 34, did: 'Tested a project with the UX checker.', worked: 'Students asked good questions.', improve: 'Use a shorter warm-up.', follow: '', link: '' }]);
+    setLS('tr_fav', ['https://www.kaggle.com/learn', 'https://www.youtube.com/@3blue1brown']); show(view);
+  };
+
+  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (VIEWS[h] && h !== view) show(h) });
+  const h0 = location.hash.slice(1); show(VIEWS[h0] ? h0 : 'practice');
+})();
+</script>
+</body>
+</html>

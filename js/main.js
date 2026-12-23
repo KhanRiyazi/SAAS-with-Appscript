@@ -1,6 +1,6 @@
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /* ---------- Mobile menu ---------- */
 const menuBtn = $('#menu-btn'), menu = $('#mobile-menu');
@@ -43,10 +43,12 @@ const ORG = { name: 'Mind Ignite', url: 'https://khanriyazi.in/' }; // CHANGE: y
 const cover = (m, i, cls, alt) => m.image
   ? `<img class="${cls}" src="${esc(m.image)}" alt="${esc(alt || '')}" loading="lazy">`
   : `<div class="${cls} mod-ph" aria-hidden="true"><span>${String(i + 1).padStart(2, '0')}</span></div>`;
-const courseLd = m => ({ '@context': 'https://schema.org', '@type': 'Course', name: m.title, description: m.summary, educationalLevel: m.level,
+const courseLd = m => ({
+  '@context': 'https://schema.org', '@type': 'Course', name: m.title, description: m.summary, educationalLevel: m.level,
   image: m.image || undefined, url: m.liveUrl || undefined, teaches: m.outcomes, coursePrerequisites: m.prerequisites,
   audience: { '@type': 'EducationalAudience', educationalRole: m.audience.join(', ') },
-  provider: { '@type': 'Organization', name: ORG.name, sameAs: ORG.url } });
+  provider: { '@type': 'Organization', name: ORG.name, sameAs: ORG.url }
+});
 const moduleCards = mods => '<div role="tablist" aria-label="Training modules" class="text-left" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">' +
   mods.map((m, i) => `<button role="tab" class="mod-card" data-key="${esc(m.id)}">${cover(m, i, 'mod-thumb', '')}<div class="mod-text"><small>Module ${String(i + 1).padStart(2, '0')} &middot; ${esc(m.level)}</small><b>${esc(m.title)}</b><span>${esc(m.subject)}</span></div></button>`).join('') + '</div>';
 
@@ -114,14 +116,14 @@ const artSvg = key => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor
 
 // CHANGE: outcome cards shown when your Sheet cannot be reached. Normal text and images come from the Outcomes tab of your Google Sheet.
 const OUTCOMES_DEFAULT = [
-  { key: 'students', audience: 'Students', label: 'What they achieve', text: 'Turn a question into a tested, working project and explain it clearly.', image: '' },
-  { key: 'teachers', audience: 'Teachers', label: 'What they receive', text: 'Run STEM, data and AI classes with ready lesson plans and rubrics.', image: '' },
-  { key: 'schools', audience: 'Schools', label: 'What they offer', text: 'Offer a structured innovation pathway with visible student work.', image: '' }
+  { key: 'students', audience: 'Students', label: 'What they achieve', text: 'Turn a question into a tested, working project and explain it clearly.', image: './images/Students.jpg' },
+  { key: 'teachers', audience: 'Teachers', label: 'What they receive', text: 'Run STEM, data and AI classes with ready lesson plans and rubrics.', image: './images/Teachers.jpg' },
+  { key: 'schools', audience: 'Schools', label: 'What they offer', text: 'Offer a structured innovation pathway with visible student work.', image: './images/team.jpg' }
 ];
 // CHANGE: trainer cards shown when your Sheet cannot be reached. Normal names, subjects and photos come from the Trainers tab of your Google Sheet.
 const TRAINERS_DEFAULT = [
-  { name: 'Rizwan Ali', subject: 'STEM Trainer, Data Analyst', bio: '', image: '', fit: 'cover' },
-  { name: '[Mentor name]', subject: '[Subject]', bio: '', image: '', fit: 'cover' },
+  { name: 'Rizwan Ali', subject: 'STEM Trainer, Data Analyst', bio: '', image: './images/meTrainer.png', fit: 'cover' },
+  { name: '[Mentor name]', subject: '[Subject]', bio: '', image: './images/robot1.jpg', fit: 'cover' },
   { name: '[Mentor name]', subject: '[Subject]', bio: '', image: '', fit: 'cover' },
   { name: '[Mentor name]', subject: '[Subject]', bio: '', image: '', fit: 'cover' }
 ];
@@ -188,8 +190,10 @@ const post = action => fetch(API, { method: 'POST', headers: { 'Content-Type': '
 const load = (action, file) => API ? post(action) : fetch(file).then(r => r.json());
 const empty = id => !$(id).querySelector('[role=tab]');
 
-const TESTI_DEFAULT = { groups: [['students', 'Students', 'School to university'], ['teachers', 'Teachers', 'School to university'], ['principals', 'Principals', 'School'],
-  ['chairman', 'Chairman', 'School and college'], ['vc', 'Vice Chancellor', 'University']].map(([key, label, level]) => ({ key, label, level, items: [] })) };
+const TESTI_DEFAULT = {
+  groups: [['students', 'Students', 'School to university'], ['teachers', 'Teachers', 'School to university'], ['principals', 'Principals', 'School'],
+  ['chairman', 'Chairman', 'School and college'], ['vc', 'Vice Chancellor', 'University']].map(([key, label, level]) => ({ key, label, level, items: [] }))
+};
 const warn = why => { console.warn('[Mind Ignite] ' + why); if (/debug/.test(location.search)) $('#modules-notice').textContent = why; }; // add ?debug=1 to the page URL to see why
 
 function loadModules() {
@@ -215,7 +219,7 @@ function loadAll() {
   if (API) load('getSettings').then(j => {
     const f = j.settings && j.settings.formUrl, a = document.getElementById('reg-link');
     if (f && a && !(window.MI && window.MI.FORM_URL)) { a.href = f; a.textContent = 'Register with Google Form'; }
-  }).catch(() => {});
+  }).catch(() => { });
 }
 loadAll();
 

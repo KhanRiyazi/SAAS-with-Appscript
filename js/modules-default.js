@@ -26,7 +26,7 @@ window.MI_DEFAULT_MODULES = [
       }
     ],
     "liveUrl": "https://khanriyazi.github.io/Geogebra-Training/",
-    "image": ""
+    "image": "./images/Geogebra.jpg"
   },
   {
     "id": "data",
@@ -57,7 +57,7 @@ window.MI_DEFAULT_MODULES = [
       }
     ],
     "liveUrl": "https://khanriyazi.github.io/Analyst-lab/",
-    "image": ""
+    "image": "./images/dataAnalyst.jpg"
   },
   {
     "id": "ai",
@@ -89,6 +89,6 @@ window.MI_DEFAULT_MODULES = [
       }
     ],
     "liveUrl": "https://khanriyazi.github.io/Prompt_Project/#/home",
-    "image": ""
+    "image": "images/prompting.jpg"
   }
 ];
